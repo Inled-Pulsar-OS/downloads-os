@@ -1,0 +1,66 @@
+name: Deploy downloads site
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Pick up new release manifests even when nobody edits the site.
+    - cron: '0 * * * *'
+  repository_dispatch:
+    types: [manifests-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-downloads
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Refresh manifests and deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Refresh release manifests from the ISO repo
+        run: |
+          set -u
+          base="https://raw.githubusercontent.com/Inled-Pulsar-OS/ISO/main/configs"
+          tmp="$(mktemp -d)"
+          ok=1
+          for f in isos.json releases.json SHA256SUMS; do
+            if ! curl -fsSL "$base/$f" -o "$tmp/$f"; then
+              echo "::warning::Could not download $f; keeping the committed copy."
+              ok=0
+            fi
+          done
+          if [ "$ok" = "1" ] && jq -e . "$tmp/isos.json" >/dev/null && jq -e . "$tmp/releases.json" >/dev/null; then
+            cp "$tmp/isos.json" "$tmp/releases.json" "$tmp/SHA256SUMS" .
+            echo "Manifests refreshed from Inled-Pulsar-OS/ISO@main."
+          else
+            echo "::warning::Manifests were not refreshed this run; deploying committed copies."
+          fi
+
+      - name: Build deploy directory
+        run: |
+          mkdir -p dist
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'dist' \
+            --exclude 'README.md' \
+            ./ dist/
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=pulsaros-releases --branch=main --commit-dirty=true
