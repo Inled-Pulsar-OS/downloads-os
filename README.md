@@ -22,8 +22,8 @@ They are not maintained by hand here.
 Before every deployment, `.github/workflows/deploy.yml` downloads
 `configs/isos.json`, `configs/releases.json` and `configs/SHA256SUMS` from the
 ISO repo (`main`) and validates the JSON. If that download fails, the committed
-copies are deployed instead. The deployment also runs hourly so new releases
-show up without a site edit.
+copies are deployed instead. The deployment also runs every 15 minutes so new
+releases show up without a site edit.
 
 To force a refresh immediately:
 

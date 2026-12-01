@@ -6,7 +6,7 @@ on:
       - main
   schedule:
     # Pick up new release manifests even when nobody edits the site.
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   repository_dispatch:
     types: [manifests-updated]
   workflow_dispatch:
