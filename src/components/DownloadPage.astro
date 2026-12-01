@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDict, localePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  kind: 'iso' | 'recovery';
+}
+
+const { lang, kind } = Astro.props;
+const d = getDict(lang);
+const isRecovery = kind === 'recovery';
+
+const page = isRecovery ? 'recovery' : 'downloads';
+const title = isRecovery ? d.meta.recoveryTitle : d.meta.downloadsTitle;
+const description = isRecovery ? d.meta.recoveryDescription : d.meta.downloadsDescription;
+---
+
+<Base lang={lang} page={page} title={title} description={description}>
+  <div class="hero">
+    <div class="eyebrow">{isRecovery ? d.recovery.eyebrow : d.index.eyebrow}</div>
+    <h1>{isRecovery ? d.recovery.title : d.index.title}</h1>
+    <p>{isRecovery ? d.recovery.lead : d.index.lead}</p>
+  </div>
+
+  <aside class="legacy-notice" role="note">
+    <h2>{d.notice.title}</h2>
+    <p>{isRecovery ? d.notice.bodyRecovery : d.notice.body}</p>
+    <p>{isRecovery ? d.notice.followRecovery : d.notice.follow}</p>
+    <p class="notice-links">
+      <a href="https://link.inled.es/discord" target="_blank" rel="noopener" set:html={d.notice.discord} />
+      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener" set:html={d.notice.telegram} />
+    </p>
+  </aside>
+
+  <div class="section-header">
+    <h2>{d.sections.chooseEdition}</h2>
+    <span class="sub" id="edition-count"></span>
+  </div>
+  <div class="edition-switch" id="edition-tabs" aria-label={d.sections.chooseEdition}></div>
+
+  <div class="section-header">
+    <h2>{isRecovery ? d.sections.chooseRecovery : d.sections.chooseDownload}</h2>
+    <span class="sub">{isRecovery ? d.sections.sizesReleases : d.sections.sizesIsos}</span>
+  </div>
+  <div class="version-switch" id="version-tabs" aria-label={d.sections.chooseDownload}></div>
+  <div id="cards" aria-live="polite"></div>
+
+  <div class="dino-wrap">
+    <div class="dino-label">{d.dino.label}</div>
+    <iframe src="/dino.html" title={d.dino.title} loading="lazy"></iframe>
+  </div>
+
+  <div class="section-header">
+    <h2>{d.sections.checkDownload}</h2>
+  </div>
+  <div class="verifier-card">
+    <h2>{d.verifier.title}</h2>
+    <p class="verifier-lead">{isRecovery ? d.verifier.leadRecovery : d.verifier.lead}</p>
+    <p class="privacy-note">
+      <strong>{d.verifier.privacyStrong}</strong> {d.verifier.privacyBody}
+    </p>
+
+    <div class="verifier">
+      <div class="v-field">
+        <label for="v-select"><span class="step-num">1</span> {d.verifier.step1}</label>
+        <select id="v-select"></select>
+      </div>
+      <div>
+        <div class="v-field"><label><span class="step-num">2</span> {d.verifier.step2}</label></div>
+        <div class="dropzone" id="v-drop">
+          <div class="dz-title">{d.verifier.dropTitle}</div>
+          <div class="dz-sub">{d.verifier.dropSub}</div>
+          <input type="file" id="v-file">
+        </div>
+        <div class="v-fileinfo" id="v-fileinfo">
+          <div>
+            <div class="fname" id="v-fname"></div>
+            <div class="fsize" id="v-fsize"></div>
+          </div>
+          <button class="change" id="v-change" type="button">{d.verifier.change}</button>
+        </div>
+      </div>
+      <div class="v-progress" id="v-progress"><div class="bar" id="v-bar"></div></div>
+      <div class="v-result" id="v-result">
+        <span class="badge-v" id="v-icon"></span>
+        <div>
+          <div id="v-title"></div>
+          <div class="detail" id="v-detail"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/site.js';
+  </script>
+</Base>

@@ -12,6 +12,31 @@
   var KIND = page === 'recovery' ? 'recovery' : 'iso';
   var MANIFEST_URL = KIND === 'recovery' ? '/releases.json' : '/isos.json';
 
+  // Translated strings are injected by the Astro layout for the current
+  // language, so the page language never has to be duplicated here.
+  var I18N = window.__PULSAR_I18N__ || {};
+  var FLASH_URL = I18N.flashUrl || '/flash';
+
+  function T(path, vars) {
+    var node = I18N;
+    var parts = String(path).split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (node === null || node === undefined) break;
+      node = node[parts[i]];
+    }
+    var text = typeof node === 'string' ? node : path;
+    if (vars) {
+      text = text.replace(/\{(\w+)\}/g, function (m, key) {
+        return Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : m;
+      });
+    }
+    return text;
+  }
+
+  function kindLabel() {
+    return KIND === 'recovery' ? T('runtime.recovery') : T('runtime.iso');
+  }
+
   var els = {
     editions: document.getElementById('edition-tabs'),
     versions: document.getElementById('version-tabs'),
@@ -102,7 +127,7 @@
 
   function formatSize(bytes) {
     bytes = Number(bytes) || 0;
-    if (bytes <= 0) return 'Size unknown';
+    if (bytes <= 0) return T('runtime.sizeUnknown');
     var units = ['B', 'KB', 'MB', 'GB', 'TB'];
     var i = 0;
     var val = bytes;
@@ -145,7 +170,9 @@
       btn.textContent = editions[eid].name || eid;
       els.editions.appendChild(btn);
     });
-    if (els.editionCount) els.editionCount.textContent = Object.keys(editions).length + ' editions available';
+    if (els.editionCount) {
+      els.editionCount.textContent = T('runtime.editionsAvailable', { n: Object.keys(editions).length });
+    }
   }
 
   function renderVersions(eid) {
@@ -167,7 +194,6 @@
     var info = entry.info;
     var name = (state.data.editions[eid] || {}).name || eid;
     var sha = info.sha256 || '';
-    var kindLabel = KIND === 'recovery' ? 'Recovery' : 'ISO';
 
     var card = document.createElement('div');
     card.className = 'card';
@@ -181,7 +207,7 @@
           '<span class="chip chip-ver">' + bootLabel(entry.boot) + '</span>' +
         '</div>' +
         '<h3>' + name + ' · ' + version + '</h3>' +
-        '<div class="meta">' + baseLabel(entry.base) + ' &middot; ' + bootLabel(entry.boot) + ' boot &middot; ' + formatSize(info.size_bytes) + '</div>' +
+        '<div class="meta">' + baseLabel(entry.base) + ' &middot; ' + bootLabel(entry.boot) + ' ' + T('runtime.boot') + ' &middot; ' + formatSize(info.size_bytes) + '</div>' +
       '</div>';
     card.appendChild(head);
 
@@ -190,13 +216,13 @@
     var fname = fileName(entry.url);
     file.innerHTML =
       '<div class="fname">' + fname + '</div>' +
-      '<div class="hash">SHA-256 &nbsp;' + (sha || 'not published yet') + '</div>';
+      '<div class="hash">SHA-256 &nbsp;' + (sha || T('runtime.notPublished')) + '</div>';
     card.appendChild(file);
 
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-block dl-btn';
-    btn.textContent = 'Download ' + kindLabel;
+    btn.textContent = KIND === 'recovery' ? T('runtime.downloadRecovery') : T('runtime.downloadIso');
     btn.dataset.url = entry.url;
     btn.dataset.name = fname;
     btn.dataset.version = version;
@@ -205,10 +231,10 @@
 
     var how = document.createElement('a');
     how.className = 'instructions-link';
-    how.href = '/flash';
+    how.href = FLASH_URL;
     how.target = '_blank';
     how.rel = 'noopener';
-    how.textContent = 'How to flash this →';
+    how.textContent = T('runtime.howToFlash');
     card.appendChild(how);
 
     return card;
@@ -220,7 +246,7 @@
     if (!entries.length) {
       var p = document.createElement('p');
       p.className = 'empty-note';
-      p.textContent = 'No ' + (KIND === 'recovery' ? 'recovery images' : 'ISO images') + ' have been published for this version yet.';
+      p.textContent = KIND === 'recovery' ? T('runtime.noRecoveryImages') : T('runtime.noIsoImages');
       els.cards.appendChild(p);
       return;
     }
@@ -276,7 +302,7 @@
             verifierIndex.push({
               sha: sha,
               name: fileName(url),
-              label: name + ' · ' + version + ' · ' + baseLabel(base) + ' · ' + bootLabel(boot) + ' · ' + (KIND === 'recovery' ? 'Recovery' : 'ISO'),
+              label: name + ' · ' + version + ' · ' + baseLabel(base) + ' · ' + bootLabel(boot) + ' · ' + kindLabel(),
               edition: eid,
               version: version
             });
@@ -295,7 +321,7 @@
     if (!options.length) {
       var placeholder = document.createElement('option');
       placeholder.value = '';
-      placeholder.textContent = 'No checksum published for this build';
+      placeholder.textContent = T('runtime.noChecksum');
       els.select.appendChild(placeholder);
       els.select.disabled = true;
       return;
@@ -408,7 +434,7 @@
     els.progress.style.display = 'none';
     els.result.className = 'v-result mismatch';
     els.icon.textContent = '✕';
-    els.title.textContent = 'Could not verify file';
+    els.title.textContent = T('runtime.verifyFailed');
     els.detail.textContent = String(err && err.message ? err.message : err);
   }
 
@@ -421,13 +447,13 @@
     if (want && computed === want) {
       els.result.className = 'v-result match';
       els.icon.textContent = '✓';
-      els.title.textContent = 'Checksum matched';
-      els.detail.textContent = file.name + ' matches the official checksum (' + wantName + ').';
+      els.title.textContent = T('runtime.matchTitle');
+      els.detail.textContent = T('runtime.matchDetail', { file: file.name, want: wantName });
     } else {
       els.result.className = 'v-result mismatch';
       els.icon.textContent = '✕';
-      els.title.textContent = 'Checksum mismatch';
-      els.detail.textContent = 'The file differs from what we publish. Try downloading it again — it may have been corrupted during transfer.';
+      els.title.textContent = T('runtime.mismatchTitle');
+      els.detail.textContent = T('runtime.mismatchDetail');
     }
     els.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -491,21 +517,21 @@
     modal.setAttribute('aria-labelledby', 'dl-modal-title');
     modal.innerHTML =
       '<div class="dl-dialog">' +
-        '<div class="dl-kicker">Early build · pre-2.0</div>' +
-        '<h2 id="dl-modal-title">Please read before you download</h2>' +
-        '<p>You are downloading an early Pulsar OS build, published before 2.0. A lot has changed and improved since then, so the experience will not represent Pulsar OS today.</p>' +
+        '<div class="dl-kicker">' + T('modal.kicker') + '</div>' +
+        '<h2 id="dl-modal-title">' + T('modal.title') + '</h2>' +
+        '<p>' + T('modal.body') + '</p>' +
         '<ul>' +
-          '<li><strong>Read the USB guide first.</strong> Follow <a href="/flash" target="_blank" rel="noopener">the flashing instructions</a> before writing the image.</li>' +
-          '<li><strong>Write the image in DD / raw mode.</strong> In Rufus choose <em>DD image mode</em>, not ISO mode.</li>' +
-          '<li><strong>balenaEtcher may fail</strong> with these images. If it does, use Rufus or <code>dd</code> instead.</li>' +
-          '<li><strong>Verify the download.</strong> Use the SHA-256 checker at the bottom of this page. It runs entirely in your browser.</li>' +
+          '<li>' + T('modal.li1', { flash: FLASH_URL }) + '</li>' +
+          '<li>' + T('modal.li2') + '</li>' +
+          '<li>' + T('modal.li3') + '</li>' +
+          '<li>' + T('modal.li4') + '</li>' +
         '</ul>' +
         '<div class="dl-file"></div>' +
         '<div class="dl-countdown"><div class="bar"></div></div>' +
         '<p class="dl-timer-text"></p>' +
         '<div class="dl-actions">' +
-          '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
-          '<button type="button" class="btn" data-role="skip">Skip wait &amp; download</button>' +
+          '<button type="button" class="btn btn-secondary" data-role="cancel">' + T('modal.cancel') + '</button>' +
+          '<button type="button" class="btn" data-role="skip">' + T('modal.skip') + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
@@ -550,8 +576,8 @@
     function paint() {
       bar.style.width = (left / total * 100) + '%';
       text.textContent = left > 0
-        ? 'Starting your download automatically in ' + left + ' second' + (left === 1 ? '' : 's') + '.'
-        : 'Starting your download…';
+        ? T(left === 1 ? 'modal.countdown' : 'modal.countdownPlural', { n: left })
+        : T('modal.starting');
     }
 
     paint();
@@ -613,7 +639,10 @@
     if (first) setActiveEdition(first);
   }).catch(function (err) {
     if (els.cards) {
-      els.cards.innerHTML = '<p class="empty-note">Could not load the release list (' + err.message + '). Please reload the page.</p>';
+      els.cards.innerHTML = '<p class="empty-note">' +
+        T('runtime.loadFailed', { message: err.message }).replace(/[&<>]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+        }) + '</p>';
     }
   });
 })();

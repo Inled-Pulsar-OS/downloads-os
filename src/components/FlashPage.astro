@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDict, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const d = getDict(lang);
+const guide = d.flash;
+
+const systems = [
+  { tag: guide.winTag, tagClass: 'win', app: 'Rufus', desc: guide.winDesc, steps: guide.winSteps },
+  { tag: guide.linuxTag, tagClass: 'linux', app: 'GNOME Disks', desc: guide.linuxDesc, steps: guide.linuxSteps },
+  { tag: guide.macTag, tagClass: 'mac', app: 'balenaEtcher', desc: guide.macDesc, steps: guide.macSteps }
+];
+---
+
+<Base lang={lang} page="flash" title={d.meta.flashTitle} description={d.meta.flashDescription}>
+  <div class="hero">
+    <div class="eyebrow">{guide.eyebrow}</div>
+    <h1>{guide.title}</h1>
+    <p>{guide.lead}</p>
+  </div>
+
+  <div class="section-header">
+    <h2>{guide.needTitle}</h2>
+  </div>
+  <div class="tip-box">
+    <div class="tip-title">{guide.needHead}</div>
+    <p set:html={guide.needBody} />
+  </div>
+
+  <div class="section-header" style="margin-top:32px;">
+    <h2>{guide.pickOs}</h2>
+  </div>
+
+  {systems.map((system) => (
+    <div class="os-card">
+      <h3><span class:list={['os-tag', system.tagClass]}>{system.tag}</span> {system.app}</h3>
+      <p class="os-desc" set:html={system.desc} />
+      {system.steps.map((step, i) => (
+        <div class="flash-step">
+          <div class="step-circle">{i + 1}</div>
+          <div class="step-body">
+            <h4>{step.title}</h4>
+            <p set:html={step.body} />
+          </div>
+        </div>
+      ))}
+    </div>
+  ))}
+
+  <div class="section-header" style="margin-top:40px;">
+    <h2>{guide.bootTitle}</h2>
+  </div>
+  <p class="boot-lead">{guide.bootLead}</p>
+
+  {guide.bootSteps.map((step, i) => (
+    <div class="flash-step">
+      <div class="step-circle">{i + 1}</div>
+      <div class="step-body">
+        <h4>{step.title}</h4>
+        <p set:html={step.body} />
+      </div>
+    </div>
+  ))}
+
+  <div class="tip-box">
+    <div class="tip-title">{guide.liveTitle}</div>
+    <p>{guide.liveBody}</p>
+  </div>
+
+  <div class="ai-box" data-ai-query={guide.aiQuery}>
+    <h3>{guide.aiTitle}</h3>
+    <p class="ai-desc">{guide.aiDesc}</p>
+    <div class="ai-input-wrap">
+      <input type="text" id="boot-model-input" placeholder={guide.aiPlaceholder}>
+      <button class="ai-btn" id="boot-lookup-btn" type="button">{guide.aiButton}</button>
+    </div>
+    <p class="ai-hint">{guide.aiHint}</p>
+  </div>
+
+  <script>
+    const box = document.querySelector<HTMLElement>('.ai-box');
+    const input = document.getElementById('boot-model-input') as HTMLInputElement | null;
+    const button = document.getElementById('boot-lookup-btn');
+    const template = box?.dataset.aiQuery || 'how to access boot menu on {model} step by step';
+
+    function lookup() {
+      if (!input) return;
+      const model = input.value.trim();
+      if (!model) {
+        input.focus();
+        return;
+      }
+      const query = template.replace('{model}', model);
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+    }
+
+    button?.addEventListener('click', lookup);
+    input?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') lookup();
+    });
+  </script>
+</Base>
