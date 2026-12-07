@@ -61,7 +61,7 @@ const en = {
     body: 'We are currently deploying Pulsar OS 2.0 preview versions. These builds are NOT ready for everyday use: they are meant for testing and feedback, and may contain bugs or unfinished features.',
     bodyRecovery: 'We are currently deploying Pulsar OS 2.0 preview recovery images. These builds are NOT ready for everyday use and are meant for testing only.',
     archive:
-      'If you still need older ISOs, you can find them on <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
+      'If you still need older ISOs, you can find them on <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
     follow: 'Want to follow 2.0 progress or report feedback? Join us here:',
     followRecovery: 'For 2.0 preview updates and help, join us here:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -267,7 +267,7 @@ const es: Dict = {
     body: 'Actualmente estamos desplegando versiones preview de Pulsar OS 2.0. Estas compilaciones NO están listas para uso diario: están pensadas para pruebas y comentarios, y pueden tener fallos o funciones inacabadas.',
     bodyRecovery: 'Actualmente estamos desplegando imágenes de recuperación preview de Pulsar OS 2.0. NO están listas para uso diario y son solo para pruebas.',
     archive:
-      'Si necesitas descargar las ISOs antiguas, puedes acceder a <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, aunque no se recomienda el uso de ISOs antiguas.',
+      'Si necesitas descargar las ISOs antiguas, puedes acceder a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, aunque no se recomienda el uso de ISOs antiguas.',
     follow: '¿Quieres seguir el desarrollo de la 2.0 o enviar comentarios? Únete aquí:',
     followRecovery: 'Para novedades y ayuda sobre la 2.0 preview, únete aquí:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -471,7 +471,7 @@ const fr: Dict = {
     body: "Nous déployons actuellement des versions preview de Pulsar OS 2.0. Ces images ne sont PAS prêtes pour un usage quotidien : elles sont destinées aux tests et aux retours, et peuvent contenir des bugs ou des fonctions inachevées.",
     bodyRecovery: "Nous déployons actuellement des images de récupération preview de Pulsar OS 2.0. Elles ne sont PAS prêtes pour un usage quotidien et sont réservées aux tests.",
     archive:
-      'Pour télécharger les anciennes ISO, rendez-vous sur <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, bien que leur utilisation soit déconseillée.',
+      'Pour télécharger les anciennes ISO, rendez-vous sur <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, bien que leur utilisation soit déconseillée.',
     follow: 'Vous voulez suivre l’avancée de la 2.0 ou donner votre avis ? Rejoignez-nous ici :',
     followRecovery: 'Pour les nouvelles et l’aide de la 2.0 preview, rejoignez-nous ici :',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -675,7 +675,7 @@ const it: Dict = {
     body: "Al momento stiamo pubblicando versioni preview di Pulsar OS 2.0. Queste build NON sono pronte per l'uso quotidiano: servono per test e feedback e possono contenere bug o funzioni incomplete.",
     bodyRecovery: "Al momento stiamo pubblicando immagini di ripristino preview di Pulsar OS 2.0. NON sono pronte per l'uso quotidiano e sono solo per test.",
     archive:
-      'Per scaricare le vecchie ISO puoi accedere a <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, anche se l’uso delle vecchie ISO è sconsigliato.',
+      'Per scaricare le vecchie ISO puoi accedere a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, anche se l’uso delle vecchie ISO è sconsigliato.',
     follow: 'Vuoi seguire lo sviluppo della 2.0 o inviare feedback? Unisciti qui:',
     followRecovery: 'Per le novità e l’aiuto sulla 2.0 preview, unisciti qui:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -879,7 +879,7 @@ const de: Dict = {
     body: 'Derzeit veröffentlichen wir Preview-Versionen von Pulsar OS 2.0. Diese Builds sind NICHT für den Produktiveinsatz bereit: Sie dienen zum Testen und für Feedback und können Fehler oder unfertige Funktionen enthalten.',
     bodyRecovery: 'Derzeit veröffentlichen wir Preview-Wiederherstellungsabbilder von Pulsar OS 2.0. Sie sind NICHT für den Alltag gedacht und nur zum Testen bestimmt.',
     archive:
-      'Ältere ISOs findest du unter <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, wobei von der Nutzung alter ISOs abgeraten wird.',
+      'Ältere ISOs findest du unter <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, wobei von der Nutzung alter ISOs abgeraten wird.',
     follow: 'Du möchtest die Entwicklung von 2.0 verfolgen oder Feedback geben? Komm hier dazu:',
     followRecovery: 'Für Neuigkeiten und Hilfe zu 2.0 Preview komm hier dazu:',
     discord: 'Discord &rarr; link.inled.es/discord',
