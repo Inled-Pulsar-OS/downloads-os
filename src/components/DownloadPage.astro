@@ -26,6 +26,7 @@ const description = isRecovery ? d.meta.recoveryDescription : d.meta.downloadsDe
   <aside class="legacy-notice" role="note">
     <h2>{d.notice.title}</h2>
     <p>{isRecovery ? d.notice.bodyRecovery : d.notice.body}</p>
+    <p set:html={d.notice.archive} />
     <p>{isRecovery ? d.notice.followRecovery : d.notice.follow}</p>
     <p class="notice-links">
       <a href="https://link.inled.es/discord" target="_blank" rel="noopener" set:html={d.notice.discord} />

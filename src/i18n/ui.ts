@@ -57,11 +57,13 @@ const en = {
     lead: 'Recovery images you can boot over the network to restore Pulsar OS. Download one and verify it once it arrives.'
   },
   notice: {
-    title: 'Heads up: these are early builds, not Pulsar OS 2.0',
-    body: 'Please do not download these versions until Pulsar OS 2.0 is out unless you specifically need an old image. They are the initial releases, and a lot of what made Pulsar OS good has been improved since. The experience will feel unfinished and may give you the wrong idea about the project.',
-    bodyRecovery: 'Please avoid these recovery images unless you specifically need to restore an old system. They are initial releases and many things have improved since; the experience will not reflect Pulsar OS today.',
-    follow: 'Want to know when 2.0 is ready? Follow the project and ask questions here:',
-    followRecovery: 'For 2.0 news and help, join us here:',
+    title: 'Heads up: we are deploying preview builds — NOT ready for daily use',
+    body: 'We are currently deploying Pulsar OS 2.0 preview versions. These builds are NOT ready for everyday use: they are meant for testing and feedback, and may contain bugs or unfinished features.',
+    bodyRecovery: 'We are currently deploying Pulsar OS 2.0 preview recovery images. These builds are NOT ready for everyday use and are meant for testing only.',
+    archive:
+      'If you still need older ISOs, you can find them on <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
+    follow: 'Want to follow 2.0 progress or report feedback? Join us here:',
+    followRecovery: 'For 2.0 preview updates and help, join us here:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -261,11 +263,13 @@ const es: Dict = {
     lead: 'Imágenes de recuperación que puedes arrancar por red para restaurar Pulsar OS. Descarga una y verifícala cuando llegue.'
   },
   notice: {
-    title: 'Atención: son compilaciones antiguas, no Pulsar OS 2.0',
-    body: 'No descargues estas versiones hasta que salga Pulsar OS 2.0, salvo que necesites una imagen antigua en concreto. Son las primeras versiones y muchas de las cosas que hacían bueno a Pulsar OS han mejorado desde entonces. La experiencia se sentirá inacabada y puede darte una idea equivocada del proyecto.',
-    bodyRecovery: 'Evita estas imágenes de recuperación salvo que necesites restaurar un sistema antiguo. Son versiones iniciales y muchas cosas han mejorado desde entonces; la experiencia no refleja el Pulsar OS de hoy.',
-    follow: '¿Quieres saber cuándo estará lista la 2.0? Sigue el proyecto y pregunta aquí:',
-    followRecovery: 'Para novedades y ayuda de la 2.0, únete aquí:',
+    title: 'Atención: estamos desplegando versiones preview — NO están listas para su uso',
+    body: 'Actualmente estamos desplegando versiones preview de Pulsar OS 2.0. Estas compilaciones NO están listas para uso diario: están pensadas para pruebas y comentarios, y pueden tener fallos o funciones inacabadas.',
+    bodyRecovery: 'Actualmente estamos desplegando imágenes de recuperación preview de Pulsar OS 2.0. NO están listas para uso diario y son solo para pruebas.',
+    archive:
+      'Si necesitas descargar las ISOs antiguas, puedes acceder a <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, aunque no se recomienda el uso de ISOs antiguas.',
+    follow: '¿Quieres seguir el desarrollo de la 2.0 o enviar comentarios? Únete aquí:',
+    followRecovery: 'Para novedades y ayuda sobre la 2.0 preview, únete aquí:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -463,11 +467,13 @@ const fr: Dict = {
     lead: 'Images de récupération amorçables par le réseau pour restaurer Pulsar OS. Téléchargez-en une et vérifiez-la une fois reçue.'
   },
   notice: {
-    title: 'Attention : ce sont des versions anciennes, pas Pulsar OS 2.0',
-    body: "Ne téléchargez pas ces versions avant la sortie de Pulsar OS 2.0, sauf si vous avez besoin d'une image ancienne en particulier. Ce sont les premières versions, et beaucoup de ce qui faisait la qualité de Pulsar OS a été amélioré depuis. L'expérience paraîtra inachevée et pourrait vous donner une mauvaise idée du projet.",
-    bodyRecovery: "Évitez ces images de récupération, sauf si vous devez restaurer un ancien système. Ce sont des versions initiales et beaucoup de choses se sont améliorées ; l'expérience ne reflète pas Pulsar OS aujourd'hui.",
-    follow: 'Vous voulez savoir quand la 2.0 sera prête ? Suivez le projet et posez vos questions ici :',
-    followRecovery: 'Pour les nouvelles et l’aide de la 2.0, rejoignez-nous ici :',
+    title: 'Attention : nous déployons des versions preview — PAS prêtes pour un usage quotidien',
+    body: "Nous déployons actuellement des versions preview de Pulsar OS 2.0. Ces images ne sont PAS prêtes pour un usage quotidien : elles sont destinées aux tests et aux retours, et peuvent contenir des bugs ou des fonctions inachevées.",
+    bodyRecovery: "Nous déployons actuellement des images de récupération preview de Pulsar OS 2.0. Elles ne sont PAS prêtes pour un usage quotidien et sont réservées aux tests.",
+    archive:
+      'Pour télécharger les anciennes ISO, rendez-vous sur <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, bien que leur utilisation soit déconseillée.',
+    follow: 'Vous voulez suivre l’avancée de la 2.0 ou donner votre avis ? Rejoignez-nous ici :',
+    followRecovery: 'Pour les nouvelles et l’aide de la 2.0 preview, rejoignez-nous ici :',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -665,11 +671,13 @@ const it: Dict = {
     lead: 'Immagini di ripristino avviabili dalla rete per riportare in piedi Pulsar OS. Scaricane una e verificala quando arriva.'
   },
   notice: {
-    title: 'Attenzione: sono build vecchie, non Pulsar OS 2.0',
-    body: "Non scaricare queste versioni prima dell'uscita di Pulsar OS 2.0, a meno che tu non abbia bisogno di un'immagine vecchia. Sono le versioni iniziali e molto di ciò che rendeva buono Pulsar OS è stato migliorato da allora. L'esperienza sembrerà incompleta e potrebbe darti un'idea sbagliata del progetto.",
-    bodyRecovery: "Evita queste immagini di ripristino se non devi davvero recuperare un sistema vecchio. Sono versioni iniziali e molte cose sono migliorate; l'esperienza non rappresenta il Pulsar OS di oggi.",
-    follow: 'Vuoi sapere quando uscirà la 2.0? Segui il progetto e fai le tue domande qui:',
-    followRecovery: 'Per le novità e l’aiuto sulla 2.0, unisciti qui:',
+    title: 'Attenzione: stiamo pubblicando versioni preview — NON pronte per l’uso quotidiano',
+    body: "Al momento stiamo pubblicando versioni preview di Pulsar OS 2.0. Queste build NON sono pronte per l'uso quotidiano: servono per test e feedback e possono contenere bug o funzioni incomplete.",
+    bodyRecovery: "Al momento stiamo pubblicando immagini di ripristino preview di Pulsar OS 2.0. NON sono pronte per l'uso quotidiano e sono solo per test.",
+    archive:
+      'Per scaricare le vecchie ISO puoi accedere a <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, anche se l’uso delle vecchie ISO è sconsigliato.',
+    follow: 'Vuoi seguire lo sviluppo della 2.0 o inviare feedback? Unisciti qui:',
+    followRecovery: 'Per le novità e l’aiuto sulla 2.0 preview, unisciti qui:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -867,11 +875,13 @@ const de: Dict = {
     lead: 'Wiederherstellungsabbilder, die du über das Netzwerk starten kannst, um Pulsar OS zurückzuholen. Lade eines herunter und prüfe es danach.'
   },
   notice: {
-    title: 'Achtung: Das sind alte Builds, nicht Pulsar OS 2.0',
-    body: 'Bitte lade diese Versionen erst herunter, wenn Pulsar OS 2.0 erschienen ist – es sei denn, du brauchst genau ein altes Abbild. Es sind die ersten Veröffentlichungen, und vieles, was Pulsar OS gut gemacht hat, wurde seitdem verbessert. Das Erlebnis wirkt unfertig und kann einen falschen Eindruck vom Projekt vermitteln.',
-    bodyRecovery: 'Bitte meide diese Wiederherstellungsabbilder, außer du musst wirklich ein altes System wiederherstellen. Es sind erste Versionen, und vieles wurde verbessert; das Erlebnis entspricht nicht dem heutigen Pulsar OS.',
-    follow: 'Du willst wissen, wann 2.0 fertig ist? Folge dem Projekt und stell deine Fragen hier:',
-    followRecovery: 'Für Neuigkeiten und Hilfe zu 2.0 komm hier dazu:',
+    title: 'Achtung: Wir veröffentlichen Preview-Versionen — NICHT für den Alltag geeignet',
+    body: 'Derzeit veröffentlichen wir Preview-Versionen von Pulsar OS 2.0. Diese Builds sind NICHT für den Produktiveinsatz bereit: Sie dienen zum Testen und für Feedback und können Fehler oder unfertige Funktionen enthalten.',
+    bodyRecovery: 'Derzeit veröffentlichen wir Preview-Wiederherstellungsabbilder von Pulsar OS 2.0. Sie sind NICHT für den Alltag gedacht und nur zum Testen bestimmt.',
+    archive:
+      'Ältere ISOs findest du unter <a href="https://archive.org/details/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/details/pulsaros-os-isos</a>, wobei von der Nutzung alter ISOs abgeraten wird.',
+    follow: 'Du möchtest die Entwicklung von 2.0 verfolgen oder Feedback geben? Komm hier dazu:',
+    followRecovery: 'Für Neuigkeiten und Hilfe zu 2.0 Preview komm hier dazu:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
