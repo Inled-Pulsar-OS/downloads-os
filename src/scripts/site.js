@@ -219,10 +219,17 @@
       '<div class="hash">SHA-256 &nbsp;' + (sha || T('runtime.notPublished')) + '</div>';
     card.appendChild(file);
 
+    var isDisabled = /2\.0/.test(String(version || ''));
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-block dl-btn';
-    btn.textContent = KIND === 'recovery' ? T('runtime.downloadRecovery') : T('runtime.downloadIso');
+    btn.textContent = isDisabled
+      ? T('runtime.downloadDisabled')
+      : (KIND === 'recovery' ? T('runtime.downloadRecovery') : T('runtime.downloadIso'));
+    if (isDisabled) {
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+    }
     btn.dataset.url = entry.url;
     btn.dataset.name = fname;
     btn.dataset.version = version;
@@ -608,7 +615,7 @@
     });
     els.cards.addEventListener('click', function (e) {
       var btn = e.target.closest('.dl-btn');
-      if (!btn) return;
+      if (!btn || btn.disabled || /2\.0/.test(String(btn.dataset.version || ''))) return;
       e.preventDefault();
       openDownloadModal(btn.dataset.url, btn.dataset.name);
     });

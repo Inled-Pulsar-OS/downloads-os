@@ -57,13 +57,13 @@ const en = {
     lead: 'Recovery images you can boot over the network to restore Pulsar OS. Download one and verify it once it arrives.'
   },
   notice: {
-    title: 'Heads up: we are deploying preview builds — NOT ready for daily use',
-    body: 'We are currently deploying Pulsar OS 2.0 preview versions. These builds are NOT ready for everyday use: they are meant for testing and feedback, and may contain bugs or unfinished features.',
-    bodyRecovery: 'We are currently deploying Pulsar OS 2.0 preview recovery images. These builds are NOT ready for everyday use and are meant for testing only.',
+    title: 'Do NOT download: GitHub Actions build pipeline testing in progress',
+    body: 'These Pulsar OS 2.0 preview builds MUST NOT be downloaded. We are actively testing our GitHub Actions build pipeline with new changes and internal iterations — these images are NOT ready for any use.',
+    bodyRecovery: 'These Pulsar OS 2.0 preview recovery images MUST NOT be downloaded. We are actively testing our GitHub Actions build pipeline with new changes.',
     archive:
       'If you still need older ISOs, you can find them on <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
-    follow: 'Want to follow 2.0 progress or report feedback? Join us here:',
-    followRecovery: 'For 2.0 preview updates and help, join us here:',
+    follow: 'Want to follow 2.0 progress? Join us here:',
+    followRecovery: 'For 2.0 updates, join us here:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -97,6 +97,7 @@ const en = {
     sizeUnknown: 'Size unknown',
     notPublished: 'not published yet',
     downloadIso: 'Download ISO',
+    downloadDisabled: 'Download disabled (pipeline testing)',
     downloadRecovery: 'Download recovery',
     howToFlash: 'How to flash this →',
     noIsoImages: 'No ISO images have been published for this version yet.',
@@ -263,13 +264,13 @@ const es: Dict = {
     lead: 'Imágenes de recuperación que puedes arrancar por red para restaurar Pulsar OS. Descarga una y verifícala cuando llegue.'
   },
   notice: {
-    title: 'Atención: estamos desplegando versiones preview — NO están listas para su uso',
-    body: 'Actualmente estamos desplegando versiones preview de Pulsar OS 2.0. Estas compilaciones NO están listas para uso diario: están pensadas para pruebas y comentarios, y pueden tener fallos o funciones inacabadas.',
-    bodyRecovery: 'Actualmente estamos desplegando imágenes de recuperación preview de Pulsar OS 2.0. NO están listas para uso diario y son solo para pruebas.',
+    title: 'NO DESCARGAR: estamos probando el pipeline de construcción en GitHub Actions',
+    body: 'Estas compilaciones preview de Pulsar OS 2.0 NO deben descargarse. Estamos probando el pipeline de construcción en GitHub Actions con cambios nuevos e iteraciones internas; no están listas para su uso.',
+    bodyRecovery: 'Estas imágenes de recuperación preview de Pulsar OS 2.0 NO deben descargarse. Estamos probando el pipeline de construcción en GitHub Actions con cambios nuevos.',
     archive:
       'Si necesitas descargar las ISOs antiguas, puedes acceder a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, aunque no se recomienda el uso de ISOs antiguas.',
-    follow: '¿Quieres seguir el desarrollo de la 2.0 o enviar comentarios? Únete aquí:',
-    followRecovery: 'Para novedades y ayuda sobre la 2.0 preview, únete aquí:',
+    follow: '¿Quieres seguir el avance de la 2.0? Únete aquí:',
+    followRecovery: 'Para novedades sobre la 2.0, únete aquí:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -303,6 +304,7 @@ const es: Dict = {
     sizeUnknown: 'Tamaño desconocido',
     notPublished: 'aún no publicado',
     downloadIso: 'Descargar ISO',
+    downloadDisabled: 'Descarga deshabilitada (pruebas de pipeline)',
     downloadRecovery: 'Descargar recuperación',
     howToFlash: 'Cómo grabarla →',
     noIsoImages: 'Todavía no hay imágenes ISO publicadas para esta versión.',
@@ -467,13 +469,13 @@ const fr: Dict = {
     lead: 'Images de récupération amorçables par le réseau pour restaurer Pulsar OS. Téléchargez-en une et vérifiez-la une fois reçue.'
   },
   notice: {
-    title: 'Attention : nous déployons des versions preview — PAS prêtes pour un usage quotidien',
-    body: "Nous déployons actuellement des versions preview de Pulsar OS 2.0. Ces images ne sont PAS prêtes pour un usage quotidien : elles sont destinées aux tests et aux retours, et peuvent contenir des bugs ou des fonctions inachevées.",
-    bodyRecovery: "Nous déployons actuellement des images de récupération preview de Pulsar OS 2.0. Elles ne sont PAS prêtes pour un usage quotidien et sont réservées aux tests.",
+    title: 'NE PAS TÉLÉCHARGER : tests du pipeline de compilation GitHub Actions en cours',
+    body: 'Ces versions preview de Pulsar OS 2.0 NE DOIVENT PAS être téléchargées. Nous testons actuellement notre pipeline de compilation dans GitHub Actions avec de nouveaux changements — elles ne sont pas prêtes à être utilisées.',
+    bodyRecovery: 'Ces images de récupération preview de Pulsar OS 2.0 NE DOIVENT PAS être téléchargées. Nous testons actuellement notre pipeline de compilation dans GitHub Actions.',
     archive:
       'Pour télécharger les anciennes ISO, rendez-vous sur <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, bien que leur utilisation soit déconseillée.',
-    follow: 'Vous voulez suivre l’avancée de la 2.0 ou donner votre avis ? Rejoignez-nous ici :',
-    followRecovery: 'Pour les nouvelles et l’aide de la 2.0 preview, rejoignez-nous ici :',
+    follow: 'Vous voulez suivre l’avancée de la 2.0 ? Rejoignez-nous ici :',
+    followRecovery: 'Pour les nouvelles de la 2.0, rejoignez-nous ici :',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -507,6 +509,7 @@ const fr: Dict = {
     sizeUnknown: 'Taille inconnue',
     notPublished: 'pas encore publiée',
     downloadIso: "Télécharger l'ISO",
+    downloadDisabled: 'Téléchargement désactivé (tests du pipeline)',
     downloadRecovery: 'Télécharger la récupération',
     howToFlash: 'Comment la flasher →',
     noIsoImages: "Aucune image ISO n'a encore été publiée pour cette version.",
@@ -671,13 +674,13 @@ const it: Dict = {
     lead: 'Immagini di ripristino avviabili dalla rete per riportare in piedi Pulsar OS. Scaricane una e verificala quando arriva.'
   },
   notice: {
-    title: 'Attenzione: stiamo pubblicando versioni preview — NON pronte per l’uso quotidiano',
-    body: "Al momento stiamo pubblicando versioni preview di Pulsar OS 2.0. Queste build NON sono pronte per l'uso quotidiano: servono per test e feedback e possono contenere bug o funzioni incomplete.",
-    bodyRecovery: "Al momento stiamo pubblicando immagini di ripristino preview di Pulsar OS 2.0. NON sono pronte per l'uso quotidiano e sono solo per test.",
+    title: 'NON SCARICARE: test della pipeline di build su GitHub Actions in corso',
+    body: 'Queste build preview di Pulsar OS 2.0 NON devono essere scaricate. Stiamo testando la nostra pipeline di compilazione su GitHub Actions con nuove modifiche e test interni — non sono pronte per l’uso.',
+    bodyRecovery: 'Queste immagini di ripristino preview di Pulsar OS 2.0 NON devono essere scaricate. Stiamo testando la pipeline di compilazione su GitHub Actions.',
     archive:
       'Per scaricare le vecchie ISO puoi accedere a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, anche se l’uso delle vecchie ISO è sconsigliato.',
-    follow: 'Vuoi seguire lo sviluppo della 2.0 o inviare feedback? Unisciti qui:',
-    followRecovery: 'Per le novità e l’aiuto sulla 2.0 preview, unisciti qui:',
+    follow: 'Vuoi seguire lo sviluppo della 2.0? Unisciti qui:',
+    followRecovery: 'Per le novità sulla 2.0, unisciti qui:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -711,6 +714,7 @@ const it: Dict = {
     sizeUnknown: 'Dimensione sconosciuta',
     notPublished: 'non ancora pubblicato',
     downloadIso: 'Scarica ISO',
+    downloadDisabled: 'Download disabilitato (test pipeline)',
     downloadRecovery: 'Scarica ripristino',
     howToFlash: 'Come scriverla →',
     noIsoImages: 'Non sono ancora state pubblicate immagini ISO per questa versione.',
@@ -875,13 +879,13 @@ const de: Dict = {
     lead: 'Wiederherstellungsabbilder, die du über das Netzwerk starten kannst, um Pulsar OS zurückzuholen. Lade eines herunter und prüfe es danach.'
   },
   notice: {
-    title: 'Achtung: Wir veröffentlichen Preview-Versionen — NICHT für den Alltag geeignet',
-    body: 'Derzeit veröffentlichen wir Preview-Versionen von Pulsar OS 2.0. Diese Builds sind NICHT für den Produktiveinsatz bereit: Sie dienen zum Testen und für Feedback und können Fehler oder unfertige Funktionen enthalten.',
-    bodyRecovery: 'Derzeit veröffentlichen wir Preview-Wiederherstellungsabbilder von Pulsar OS 2.0. Sie sind NICHT für den Alltag gedacht und nur zum Testen bestimmt.',
+    title: 'NICHT herunterladen: GitHub-Actions-Build-Pipeline wird getestet',
+    body: 'Diese Pulsar OS 2.0 Preview-Builds dürfen NICHT heruntergeladen werden. Wir testen derzeit unsere Build-Pipeline in GitHub Actions mit neuen Änderungen und internen Tests — diese Abbilder sind nicht einsatzbereit.',
+    bodyRecovery: 'Diese Pulsar OS 2.0 Preview-Wiederherstellungsabbilder dürfen NICHT heruntergeladen werden. Wir testen derzeit unsere Build-Pipeline in GitHub Actions.',
     archive:
       'Ältere ISOs findest du unter <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, wobei von der Nutzung alter ISOs abgeraten wird.',
-    follow: 'Du möchtest die Entwicklung von 2.0 verfolgen oder Feedback geben? Komm hier dazu:',
-    followRecovery: 'Für Neuigkeiten und Hilfe zu 2.0 Preview komm hier dazu:',
+    follow: 'Du möchtest den Fortschritt von 2.0 verfolgen? Komm hier dazu:',
+    followRecovery: 'Für Neuigkeiten zu 2.0 komm hier dazu:',
     discord: 'Discord &rarr; link.inled.es/discord',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
@@ -915,6 +919,7 @@ const de: Dict = {
     sizeUnknown: 'Größe unbekannt',
     notPublished: 'noch nicht veröffentlicht',
     downloadIso: 'ISO herunterladen',
+    downloadDisabled: 'Download deaktiviert (Pipeline-Tests)',
     downloadRecovery: 'Wiederherstellung herunterladen',
     howToFlash: 'So schreibst du sie →',
     noIsoImages: 'Für diese Version wurden noch keine ISO-Abbilder veröffentlicht.',
