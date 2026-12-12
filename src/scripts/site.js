@@ -16,6 +16,7 @@
   // language, so the page language never has to be duplicated here.
   var I18N = window.__PULSAR_I18N__ || {};
   var FLASH_URL = I18N.flashUrl || '/flash';
+  var PREVIEW_URL = 'https://2.inled.es';
 
   function T(path, vars) {
     var node = I18N;
@@ -220,21 +221,30 @@
     card.appendChild(file);
 
     var isDisabled = /2\.0/.test(String(version || ''));
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn btn-block dl-btn';
-    btn.textContent = isDisabled
-      ? T('runtime.downloadDisabled')
-      : (KIND === 'recovery' ? T('runtime.downloadRecovery') : T('runtime.downloadIso'));
+
     if (isDisabled) {
-      btn.disabled = true;
-      btn.setAttribute('aria-disabled', 'true');
+      // 2.0 preview builds are not downloadable yet: link to the progress site.
+      var preview = document.createElement('a');
+      preview.className = 'btn btn-block dl-20';
+      preview.href = PREVIEW_URL;
+      preview.target = '_blank';
+      preview.rel = 'noopener';
+      preview.setAttribute('aria-label', 'Pulsar OS 2.0');
+      preview.innerHTML =
+        '<span class="dl-20__smoke" aria-hidden="true"></span>' +
+        '<span class="dl-20__word">2.0</span>';
+      card.appendChild(preview);
+    } else {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-block dl-btn';
+      btn.textContent = KIND === 'recovery' ? T('runtime.downloadRecovery') : T('runtime.downloadIso');
+      btn.dataset.url = entry.url;
+      btn.dataset.name = fname;
+      btn.dataset.version = version;
+      btn.dataset.kind = KIND;
+      card.appendChild(btn);
     }
-    btn.dataset.url = entry.url;
-    btn.dataset.name = fname;
-    btn.dataset.version = version;
-    btn.dataset.kind = KIND;
-    card.appendChild(btn);
 
     var how = document.createElement('a');
     how.className = 'instructions-link';
@@ -615,7 +625,8 @@
     });
     els.cards.addEventListener('click', function (e) {
       var btn = e.target.closest('.dl-btn');
-      if (!btn || btn.disabled || /2\.0/.test(String(btn.dataset.version || ''))) return;
+      if (!btn || btn.disabled || btn.classList.contains('dl-20')) return;
+      if (/2\.0/.test(String(btn.dataset.version || ''))) return;
       e.preventDefault();
       openDownloadModal(btn.dataset.url, btn.dataset.name);
     });

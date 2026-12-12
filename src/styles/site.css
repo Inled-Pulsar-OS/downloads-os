@@ -212,6 +212,70 @@ main {
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; filter: grayscale(0.4); }
 .btn.btn-block { width: 100%; }
+
+/* 2.0 preview button: dark, with vapour that rises on hover. */
+.btn.dl-20 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+.btn.dl-20:hover {
+  background: #101014;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.dl-20__word {
+  position: relative;
+  z-index: 2;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #ffffff 0%, #b9b9c2 45%, #3d3d45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.dl-20__smoke {
+  position: absolute;
+  inset: -35% -15%;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(28%);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 52% at 22% 92%, rgba(205, 214, 232, 0.55), transparent 70%),
+    radial-gradient(34% 48% at 52% 100%, rgba(180, 194, 220, 0.45), transparent 70%),
+    radial-gradient(30% 44% at 82% 88%, rgba(214, 222, 240, 0.4), transparent 70%);
+  filter: blur(12px);
+}
+.btn.dl-20:hover .dl-20__smoke {
+  opacity: 1;
+  animation: dl20-smoke 3.4s ease-in-out infinite alternate;
+}
+@keyframes dl20-smoke {
+  from {
+    transform: translateY(24%) translateX(-6%) scale(1.02);
+  }
+  to {
+    transform: translateY(-16%) translateX(6%) scale(1.22);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.dl-20:hover .dl-20__smoke {
+    animation: none;
+    opacity: 0.75;
+  }
+}
 .instructions-link { display: inline-block; font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
 .instructions-link:hover { color: var(--accent); }
 
