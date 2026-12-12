@@ -29,6 +29,7 @@ const description = isRecovery ? d.meta.recoveryDescription : d.meta.downloadsDe
     <p set:html={d.notice.archive} />
     <p>{isRecovery ? d.notice.followRecovery : d.notice.follow}</p>
     <p class="notice-links">
+      <a href="https://2.inled.es" target="_blank" rel="noopener" class="notice-progress" set:html={d.notice.progress} />
       <a href="https://link.inled.es/discord" target="_blank" rel="noopener" set:html={d.notice.discord} />
       <a href="https://link.inled.es/telegram" target="_blank" rel="noopener" set:html={d.notice.telegram} />
     </p>
