@@ -116,17 +116,7 @@ main {
 .legacy-notice p:last-child { margin-bottom: 0; }
 .legacy-notice a { color: var(--warning-strong); font-weight: 600; text-decoration: underline; }
 .legacy-notice .notice-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-.legacy-notice .notice-progress {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border-radius: 980px;
-  background: var(--text-primary, #fff);
-  color: var(--bg, #0a0a0a);
-  font-weight: 600;
-  text-decoration: none;
-}
-.legacy-notice .notice-progress:hover { opacity: 0.9; }
+.legacy-notice .notice-progress { font-weight: 650; }
 
 /* Sections */
 .section-header {
