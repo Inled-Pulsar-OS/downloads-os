@@ -64,12 +64,8 @@ const en = {
       'If you still need older ISOs, you can find them on <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
     follow: 'Want to follow 2.0 progress? Join us here:',
     followRecovery: 'For 2.0 updates, join us here:',
-    progress: 'View progress &rarr; 2.inled.es',
-    progress: 'Ver el progreso &rarr; 2.inled.es',
-    progress: 'Voir l’avancement &rarr; 2.inled.es',
-    progress: 'Fortschritt ansehen &rarr; 2.inled.es',
-    progress: 'Vedi i progressi &rarr; 2.inled.es',
     discord: 'Discord &rarr; link.inled.es/discord',
+    progress: 'View progress &rarr; 2.inled.es',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
   sections: {
@@ -277,6 +273,7 @@ const es: Dict = {
     follow: '¿Quieres seguir el avance de la 2.0? Únete aquí:',
     followRecovery: 'Para novedades sobre la 2.0, únete aquí:',
     discord: 'Discord &rarr; link.inled.es/discord',
+    progress: 'Ver el progreso &rarr; 2.inled.es',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
   sections: {
@@ -482,6 +479,7 @@ const fr: Dict = {
     follow: 'Vous voulez suivre l’avancée de la 2.0 ? Rejoignez-nous ici :',
     followRecovery: 'Pour les nouvelles de la 2.0, rejoignez-nous ici :',
     discord: 'Discord &rarr; link.inled.es/discord',
+    progress: 'Voir l’avancement &rarr; 2.inled.es',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
   sections: {
@@ -687,6 +685,7 @@ const it: Dict = {
     follow: 'Vuoi seguire lo sviluppo della 2.0? Unisciti qui:',
     followRecovery: 'Per le novità sulla 2.0, unisciti qui:',
     discord: 'Discord &rarr; link.inled.es/discord',
+    progress: 'Vedi i progressi &rarr; 2.inled.es',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
   sections: {
@@ -892,6 +891,7 @@ const de: Dict = {
     follow: 'Du möchtest den Fortschritt von 2.0 verfolgen? Komm hier dazu:',
     followRecovery: 'Für Neuigkeiten zu 2.0 komm hier dazu:',
     discord: 'Discord &rarr; link.inled.es/discord',
+    progress: 'Fortschritt ansehen &rarr; 2.inled.es',
     telegram: 'Telegram &rarr; link.inled.es/telegram'
   },
   sections: {
