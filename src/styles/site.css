@@ -2,13 +2,20 @@
    Pages are plain static files; editions, versions and checksums come from
    isos.json / releases.json at runtime. */
 
+@font-face { font-family: "Open Runde"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/openrunde/OpenRunde-Semibold.woff2") format("woff2"); }
+@font-face { font-family: "Open Runde"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/openrunde/OpenRunde-Bold.woff2") format("woff2"); }
+
 :root {
+  --font-display: "Open Runde", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --card-radius: 24px;
   --accent: #0071e3;
   --accent-hover: #0077ed;
   --text: #1d1d1f;
   --text-secondary: #6e6e73;
-  --bg: #ffffff;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
   --bg-secondary: #f5f5f7;
+  --bg-inset: #f5f5f7;
   --border: rgba(0, 0, 0, 0.1);
   --radius: 14px;
   --warning-bg: #fff8ed;
@@ -24,10 +31,12 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }
+
+h1, h2, h3, h4 { font-family: var(--font-display); }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -39,7 +48,7 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 16px;
   padding: 12px clamp(16px, 4vw, 40px);
-  background: rgba(251, 251, 253, 0.85);
+  background: rgba(245, 245, 247, 0.85);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--border);
@@ -48,7 +57,7 @@ a:hover { text-decoration: underline; }
   z-index: 100;
 }
 .nav-brand { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; white-space: nowrap; }
-.brand-logo { width: 26px; height: 26px; object-fit: contain; }
+.brand-logo { height: 30px; width: auto; display: block; }
 .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-left: auto; }
 .nav-actions { display: flex; align-items: center; gap: 2px; margin-left: 4px; }
 .nav-links a {
@@ -72,7 +81,7 @@ main {
 /* Hero */
 .hero { text-align: center; padding: clamp(24px, 5vw, 48px) 0 32px; }
 .hero h1 {
-  font-size: clamp(32px, 6vw, 48px);
+  font-size: clamp(34px, 6vw, 56px);
   font-weight: 700;
   letter-spacing: -0.025em;
   margin: 0 0 12px;
@@ -85,9 +94,8 @@ main {
 }
 .hero .eyebrow {
   display: inline-block;
-  background: var(--bg-secondary);
+  background: var(--surface);
   color: var(--text-secondary);
-  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 13px;
@@ -98,10 +106,8 @@ main {
 /* Legacy / pre-2.0 notice — deliberately simple and orange */
 .legacy-notice {
   background: var(--warning-bg);
-  border: 1px solid var(--warning-border);
-  border-left: 5px solid var(--warning-strong);
-  border-radius: 6px;
-  padding: 16px 20px;
+  border-radius: var(--card-radius);
+  padding: 22px 26px;
   margin: 0 0 32px;
   color: var(--warning-text);
 }
@@ -132,9 +138,9 @@ main {
 .edition-switch, .version-switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .edition-tab, .version-tab {
   padding: 9px 16px;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 14px;
@@ -142,15 +148,13 @@ main {
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.edition-tab:hover, .version-tab:hover { border-color: var(--text-secondary); color: var(--text); }
-.edition-tab.active-tab { background: var(--bg-secondary); border-color: var(--text-secondary); color: var(--text); }
+.edition-tab:hover, .version-tab:hover { color: var(--text); }
+.edition-tab.active-tab { background: var(--text); border-color: var(--text); color: #fff; }
 .version-tab { padding: 6px 13px; font-size: 13px; }
 .version-tab.active-tab { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .version-switch {
   margin: 0 0 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
 }
 
 /* Download cards */
@@ -161,26 +165,24 @@ main {
   margin-bottom: 8px;
 }
 .card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  padding: 28px;
 }
 .card .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.card h3 { font-size: 17px; font-weight: 650; margin: 0 0 3px; }
+.card h3 { font-size: 20px; font-weight: 700; margin: 0 0 3px; }
 .card .meta { color: var(--text-secondary); font-size: 13.5px; }
 .chips { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
 .chip { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
 .chip-arch { background: rgba(0, 113, 227, 0.12); color: #005bbb; }
 .chip-debian { background: rgba(215, 10, 83, 0.12); color: #b30045; }
-.chip-ver { background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border); }
+.chip-ver { background: var(--bg-secondary); color: var(--text-secondary); }
+.chip-old { background: var(--warning-bg); color: var(--warning-strong); }
 
 .file-block {
-  background: var(--bg-secondary);
-  border-radius: 10px;
-  padding: 11px 13px;
-  margin: 14px 0;
+  border-top: 1px solid var(--border);
+  padding: 14px 0 0;
+  margin: 18px 0 20px;
   font-size: 13px;
 }
 .file-block .fname { font-weight: 600; margin-bottom: 4px; word-break: break-all; }
@@ -199,10 +201,10 @@ main {
   background: var(--accent);
   color: #fff !important;
   text-decoration: none !important;
-  padding: 10px 18px;
+  padding: 12px 22px;
   border-radius: 980px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   transition: background 0.2s, transform 0.1s;
   cursor: pointer;
   border: none;
@@ -220,10 +222,10 @@ main {
 /* Dino */
 .dino-wrap {
   margin: 32px auto 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--card-radius);
   overflow: hidden;
-  background: #fff;
+  background: #f7f7f7; /* same grey as dino.html */
+  border: 1px solid var(--border);
 }
 .dino-wrap .dino-label {
   padding: 12px 20px 0;
@@ -237,12 +239,11 @@ main {
 
 /* Verifier */
 .verifier-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  padding: 32px;
 }
-.verifier-card h2 { font-size: 21px; margin: 0 0 4px; }
+.verifier-card h2 { font-size: 24px; margin: 0 0 4px; }
 .verifier-lead { margin: 0 0 18px; color: var(--text-secondary); font-size: 14.5px; }
 .verifier { display: grid; gap: 20px; }
 .v-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
@@ -253,7 +254,7 @@ main {
   border-radius: 10px;
   font-family: inherit;
   font-size: 14px;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -322,8 +323,7 @@ main {
 
 .privacy-note {
   background: rgba(0, 113, 227, 0.06);
-  border: 1px solid rgba(0, 113, 227, 0.18);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 12px 16px;
   margin: 0 0 18px;
   font-size: 14px;
@@ -361,7 +361,7 @@ main {
   max-height: 90vh;
   overflow-y: auto;
   background: #fff;
-  border-radius: 14px;
+  border-radius: var(--card-radius);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   padding: 26px 26px 22px;
   transform: translateY(8px);
@@ -497,9 +497,8 @@ main {
 .flash-step .step-body p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
 
 .os-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border-radius: var(--card-radius);
   padding: 28px;
   margin-bottom: 20px;
 }
@@ -511,10 +510,9 @@ main {
 .os-card .os-desc { color: var(--text-secondary); font-size: 14px; margin: 0 0 16px; }
 
 .tip-box {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  padding: 22px 26px;
   margin: 20px 0;
 }
 .tip-box .tip-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
@@ -522,9 +520,8 @@ main {
 .boot-lead { color: var(--text-secondary); font-size: 15px; margin-top: 0; }
 
 .ai-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border-radius: var(--card-radius);
   padding: 28px;
   margin-top: 32px;
 }
@@ -572,7 +569,7 @@ main {
     padding: 8px 12px;
   }
   .nav-brand { font-size: 15px; gap: 7px; }
-  .brand-logo { width: 24px; height: 24px; }
+  .brand-logo { height: 26px; }
   .nav-actions { margin-left: auto; }
   .nav-links {
     order: 3;

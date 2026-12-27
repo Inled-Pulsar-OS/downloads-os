@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsar OS Setup Assistant — Verificación</title>
+<link rel="icon" href="https://hosted.inled.es/cdn/pulsar-logo-simple-sf.png">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<main class="card">
+  <section class="sheet">
+    <svg class="hero" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M12 3l7 2.6v5.6c0 4.2-2.9 7.6-7 9.2-4.1-1.6-7-5-7-9.2V5.6L12 3Z" stroke-linejoin="round"/>
+      <path d="M8.6 12.2l2.4 2.4 4.4-4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Verifica tu descarga</h1>
+    <p class="lede" id="lede">Compara el SHA-256 que obtengas en tu equipo con el publicado.</p>
+
+    <pre class="hash" id="hash">—</pre>
+
+    <div class="cmd" id="cmd"></div>
+
+    <div class="nav">
+      <a class="pill secondary" href="./" aria-label="Volver al instalador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <button class="link" id="copy">Copiar hash</button>
+      <span class="spacer"></span>
+      <a class="link" id="redownload" href="#" target="_blank" rel="noopener">Descargar de nuevo</a>
+      <a class="pill primary" id="redownload-pill" href="#" target="_blank" rel="noopener" aria-label="Descargar de nuevo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<p class="legal">Licensed under MIT-INLED — <a href="https://license.inled.es" target="_blank" rel="noopener">license.inled.es</a></p>
+
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var sha = (p.get('sha') || '').trim();
+  var name = p.get('name') || 'Pulsar OS';
+  var url = p.get('url') || '';
+
+  document.getElementById('lede').textContent =
+    name + ' — compara el SHA-256 de tu archivo con el publicado.';
+
+  var hashEl = document.getElementById('hash');
+  hashEl.textContent = sha || 'No publicado en isos.json. Consulta SHA256SUMS.';
+
+  if (url) {
+    document.getElementById('redownload').href = url;
+    document.getElementById('redownload-pill').href = url;
+  }
+
+  var check = url.split('/').pop() || 'imagen.iso';
+  document.getElementById('cmd').innerHTML =
+    '<p>Linux / macOS:</p>' +
+    '<code>shasum -a 256 ' + check + '</code>' +
+    '<p>Windows (PowerShell):</p>' +
+    '<code>Get-FileHash ' + check + ' -Algorithm SHA256</code>' +
+    '<p>Valor publicado: <a href="../SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a></p>';
+
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    if (!sha) return;
+    navigator.clipboard.writeText(sha).then(function () {
+      copy.textContent = 'Copiado';
+      setTimeout(function () { copy.textContent = 'Copiar hash'; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>

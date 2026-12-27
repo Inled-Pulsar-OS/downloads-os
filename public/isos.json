@@ -3,7 +3,7 @@
   "mirrors": [
     {
       "id": "auto",
-      "name": "Automático (SourceForge CDN / Fast Anycast)"
+      "name": "archive.org"
     }
   ],
   "editions": {
@@ -15,26 +15,26 @@
         "1.0": {
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-1.0-bittenfruit-arch-grub-1.0-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 5690831667
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-1.0-bittenfruit-arch-grub-1.0-bittenfruit.iso",
+              "sha256": "1fe3e19e27dabe8b8e5bc4ac83f316b8efdace179fef9e35c7048bf170080474",
+              "size_bytes": 5250220032
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-1.0-bittenfruit-arch-refind-1.0-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 6442450944
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-1.0-bittenfruit-arch-refind-1.0-bittenfruit.iso",
+              "sha256": "8f5966ca9859fc5d6b2555cff7da0894e3eb59685f04904bead578dba4b2283a",
+              "size_bytes": 5982584832
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-1.0-bittenfruit-debian-grub-1.0-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 4294967296
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-1.0-bittenfruit-debian-grub-1.0-bittenfruit.iso",
+              "sha256": "1006215bf3746975ab4177a19a9919706a402838b08cb3a6207617f1036d4c63",
+              "size_bytes": 3950512128
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-1.0-bittenfruit-debian-refind-1.0-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 4939212390
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-1.0-bittenfruit-debian-refind-1.0-bittenfruit.iso",
+              "sha256": "f68b9561e2724baa38c4bde567c4cd0ee2153404b515cfac2c19e5bd4ed48e9b",
+              "size_bytes": 4551966720
             }
           },
           "branch": "stable"
@@ -42,26 +42,26 @@
         "0.4-beta": {
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.4-beta-bittenfruit-arch-grub-0.4-beta-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.4-beta-bittenfruit-arch-grub-0.4-beta-bittenfruit.iso",
               "sha256": "56fccebffa96f6fcc8b791abd16fc64aa364f05903e5cb2de0c4cf900e78f32d",
-              "size_bytes": 5476085760
+              "size_bytes": 5084811264
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.4-beta-bittenfruit-arch-refind-0.4-beta-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.4-beta-bittenfruit-arch-refind-0.4-beta-bittenfruit.iso",
               "sha256": "a40eae934ab5b1120a322ebc8219b06cff94b8e513b3894815d6fdcb55694752",
-              "size_bytes": 5476085760
+              "size_bytes": 5817692160
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.4-beta-bittenfruit-debian-grub-0.4-beta-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.4-beta-bittenfruit-debian-grub-0.4-beta-bittenfruit.iso",
               "sha256": "f515b1a543706f4923ce45160bf1c084e7059f2fdb3fcb37991b78fa7ffdae2b",
-              "size_bytes": 4500000000
+              "size_bytes": 3810895872
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.4-beta-bittenfruit-debian-refind-0.4-beta-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.4-beta-bittenfruit-debian-refind-0.4-beta-bittenfruit.iso",
               "sha256": "a126dd3fa0797188e2f9be17c2deaae04ed7f0da89036e3b5dd2021569b80bbb",
-              "size_bytes": 4500000000
+              "size_bytes": 4413136896
             }
           },
           "branch": "unstable"
@@ -69,26 +69,26 @@
         "0.3-beta": {
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.3-beta-bittenfruit-arch-grub-0.3-beta-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 5476083302
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.3-beta-bittenfruit-arch-grub-0.3-beta-bittenfruit.iso",
+              "sha256": "62185c165f29f44e2b48399e33d225edd93d5e3751f98060700c1789834ed209",
+              "size_bytes": 5083340800
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.3-beta-bittenfruit-arch-refind-0.3-beta-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 6227702579
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.3-beta-bittenfruit-arch-refind-0.3-beta-bittenfruit.iso",
+              "sha256": "c162e29c8a2f391c944290b52e124e3e70b774102511287a9977a7d23bc8e96f",
+              "size_bytes": 5817692160
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.3-beta-bittenfruit-debian-grub-0.3-beta-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 4080218931
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.3-beta-bittenfruit-debian-grub-0.3-beta-bittenfruit.iso",
+              "sha256": "aaeb409b293f0e52e6488736e926d91525f15998b67beac083c143d7b464fca0",
+              "size_bytes": 3810654208
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.3-beta-bittenfruit-debian-refind-0.3-beta-bittenfruit.iso",
-              "sha256": "",
-              "size_bytes": 4724464025
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.3-beta-bittenfruit-debian-refind-0.3-beta-bittenfruit.iso",
+              "sha256": "a657c56b48a2e10ca021844703b91b26b68959ef66749a5055f92c9888496d36",
+              "size_bytes": 4413136896
             }
           },
           "branch": "unstable"
@@ -96,26 +96,26 @@
         "1.1-beta": {
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-grub-1.1-beta-unstable.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-grub-1.1-beta-unstable.iso",
               "sha256": "0d93af5aad1e6ec9664cc25c8d8523a9f7ab55b22b16b95ec9231bd79747994a",
-              "size_bytes": 4939212390
+              "size_bytes": 4611741696
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-refind-1.1-beta-unstable.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-refind-1.1-beta-unstable.iso",
               "sha256": "1319bdb5761f8dc9bfd303346c3048906b629c848f3b8a1902a9409d5b7efbe7",
-              "size_bytes": 5690831667
+              "size_bytes": 5342883840
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-grub-1.1-beta-unstable.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-grub-1.1-beta-unstable.iso",
               "sha256": "0d3e5bf65cd8cb537eae4f833655a8be06f9951e2b1260df099b578eb81948de",
-              "size_bytes": 3972844748
+              "size_bytes": 3689375744
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-refind-1.1-beta-unstable.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-refind-1.1-beta-unstable.iso",
               "sha256": "f487dd3e5cce1a3bde472d98bfb3e1e41406b15c58d46516566d6dc0366b71f4",
-              "size_bytes": 4617089843
+              "size_bytes": 4317401088
             }
           },
           "branch": "unstable"
@@ -124,24 +124,24 @@
           "branch": "stable",
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-grub-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-grub-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "8bf96e77b60b3d4780d6baad97fe15e194876c0f37bf2e6bffa328ab9076766a",
               "size_bytes": 4831174656
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-refind-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-refind-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "b51266cbf87c37488a6f190986ed8a2f38ab1d3bd46f15d0c237a0c858b97da0",
               "size_bytes": 5549064192
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-grub-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-grub-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "c603767e66b29eae7b08ea187e33a86cf3c520dd65140d4d1f3d1ca854d9a5a5",
               "size_bytes": 3834478592
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-refind-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-refind-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "23bda133391aa2bbd24ca8ee97271b74b0699f2a7145d6bc1051c2f54706d0ed",
               "size_bytes": 4430684160
             }
@@ -151,24 +151,24 @@
           "branch": "unstable",
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-grub-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-grub-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "8bf96e77b60b3d4780d6baad97fe15e194876c0f37bf2e6bffa328ab9076766a",
               "size_bytes": 4831174656
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-arch-refind-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-arch-refind-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "b51266cbf87c37488a6f190986ed8a2f38ab1d3bd46f15d0c237a0c858b97da0",
               "size_bytes": 5549064192
             }
           },
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-grub-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-grub-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "c603767e66b29eae7b08ea187e33a86cf3c520dd65140d4d1f3d1ca854d9a5a5",
               "size_bytes": 3834478592
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-unstable-debian-refind-1.2-beta-unstable-bittenfruit.iso",
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-unstable-debian-refind-1.2-beta-unstable-bittenfruit.iso",
               "sha256": "23bda133391aa2bbd24ca8ee97271b74b0699f2a7145d6bc1051c2f54706d0ed",
               "size_bytes": 4430684160
             }
@@ -184,26 +184,26 @@
         "0.2.1-beta": {
           "debian": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.2.1-beta-pear-debian.iso",
-              "sha256": "",
-              "size_bytes": 2576980377
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.2.1-beta-pear-debian.iso",
+              "sha256": "0072827b9fc1d588900f97893ed6a0ef31da21960f179981dbde4b1c20c0f854",
+              "size_bytes": 2358636544
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.2.1-beta-pear-debian-refind.iso",
-              "sha256": "",
-              "size_bytes": 3006477107
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.2.1-beta-pear-debian-refind.iso",
+              "sha256": "6b3fc432cf35dc6571b91a893d1a62aa6c650838b45f82e5b40fd926ca2ff804",
+              "size_bytes": 2776858624
             }
           },
           "arch": {
             "grub": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.2.1-beta-pear-arch.iso",
-              "sha256": "",
-              "size_bytes": 3650722201
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.2.1-beta-pear-arch.iso",
+              "sha256": "4f501349a972d2921ac3dae748607e8e7c9e968ef92bb82994ece4e2d2b5f2ad",
+              "size_bytes": 3384141824
             },
             "refind": {
-              "iso": "https://downloads.sourceforge.net/project/pulsaros-inled/pulsaros-0.2.1-beta-pear-arch-refind.iso",
-              "sha256": "",
-              "size_bytes": 4187593113
+              "iso": "https://archive.org/download/pulsaros-os-isos/pulsaros-0.2.1-beta-pear-arch-refind.iso",
+              "sha256": "97a29a08075b0e5a87a1627f493297736a63d125bedd6311047daabe32ec812c",
+              "size_bytes": 3931095040
             }
           }
         }

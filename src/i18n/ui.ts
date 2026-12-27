@@ -30,7 +30,7 @@ export const htmlLang: Record<Lang, string> = {
 const en = {
   meta: {
     downloadsTitle: 'Downloads — Pulsar OS',
-    downloadsDescription: 'Download early Pulsar OS builds and verify them in your browser.',
+    downloadsDescription: 'Download older (pre-2.0) Pulsar OS builds and verify them in your browser.',
     recoveryTitle: 'Recovery — Pulsar OS',
     recoveryDescription: 'Recovery images for Pulsar OS. Download and verify them in your browser.',
     flashTitle: 'How to Flash — Pulsar OS',
@@ -47,9 +47,9 @@ const en = {
   },
   footer: 'Pulsar OS · Downloads and recovery',
   index: {
-    eyebrow: 'Early public builds',
+    eyebrow: 'Old versions · pre-2.0',
     title: 'Pulsar OS downloads.',
-    lead: 'Pick an edition and the image that fits your computer. Then verify the file and read the flashing guide before you write it to a USB drive.'
+    lead: 'These are older Pulsar OS versions, published before 2.0, which is not released yet. Pick an edition and the image that fits your computer. Then verify the file and read the flashing guide before you write it to a USB drive.'
   },
   recovery: {
     eyebrow: 'Internet Recovery',
@@ -61,7 +61,7 @@ const en = {
     body: 'These Pulsar OS 2.0 preview builds MUST NOT be downloaded. We are actively testing our GitHub Actions build pipeline with new changes and internal iterations — these images are NOT ready for any use.',
     bodyRecovery: 'These Pulsar OS 2.0 preview recovery images MUST NOT be downloaded. We are actively testing our GitHub Actions build pipeline with new changes.',
     archive:
-      'If you still need older ISOs, you can find them on <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, although using old ISOs is not recommended.',
+      'All the builds listed here are older, pre-2.0 versions, and they are downloaded from <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>. Using old ISOs is not recommended.',
     follow: 'Want to follow 2.0 progress? Join us here:',
     followRecovery: 'For 2.0 updates, join us here:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -95,6 +95,7 @@ const en = {
   runtime: {
     editionsAvailable: '{n} editions available',
     sizeUnknown: 'Size unknown',
+    oldBuild: 'Old version',
     notPublished: 'not published yet',
     downloadIso: 'Download ISO',
     downloadDisabled: 'Download disabled (pipeline testing)',
@@ -237,7 +238,7 @@ export type Dict = typeof en;
 const es: Dict = {
   meta: {
     downloadsTitle: 'Descargas — Pulsar OS',
-    downloadsDescription: 'Descarga las primeras compilaciones de Pulsar OS y verifícalas en tu navegador.',
+    downloadsDescription: 'Descarga versiones antiguas (anteriores a la 2.0) de Pulsar OS y verifícalas en tu navegador.',
     recoveryTitle: 'Recuperación — Pulsar OS',
     recoveryDescription: 'Imágenes de recuperación de Pulsar OS. Descárgalas y verifícalas en tu navegador.',
     flashTitle: 'Cómo grabarlo — Pulsar OS',
@@ -254,9 +255,9 @@ const es: Dict = {
   },
   footer: 'Pulsar OS · Descargas y recuperación',
   index: {
-    eyebrow: 'Compilaciones públicas iniciales',
+    eyebrow: 'Versiones antiguas · pre-2.0',
     title: 'Descargas de Pulsar OS.',
-    lead: 'Elige una edición y la imagen que encaje con tu ordenador. Después verifica el archivo y lee la guía de grabación antes de escribirlo en un USB.'
+    lead: 'Son versiones antiguas de Pulsar OS, anteriores a la 2.0, que aún no está publicada. Elige una edición y la imagen que encaje con tu ordenador. Después verifica el archivo y lee la guía de grabación antes de escribirlo en un USB.'
   },
   recovery: {
     eyebrow: 'Recuperación por internet',
@@ -268,7 +269,7 @@ const es: Dict = {
     body: 'Estas compilaciones preview de Pulsar OS 2.0 NO deben descargarse. Estamos probando el pipeline de construcción en GitHub Actions con cambios nuevos e iteraciones internas; no están listas para su uso.',
     bodyRecovery: 'Estas imágenes de recuperación preview de Pulsar OS 2.0 NO deben descargarse. Estamos probando el pipeline de construcción en GitHub Actions con cambios nuevos.',
     archive:
-      'Si necesitas descargar las ISOs antiguas, puedes acceder a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, aunque no se recomienda el uso de ISOs antiguas.',
+      'Todas las compilaciones de esta página son versiones antiguas, anteriores a la 2.0, y se descargan desde <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>. No se recomienda usar ISOs antiguas.',
     follow: '¿Quieres seguir el avance de la 2.0? Únete aquí:',
     followRecovery: 'Para novedades sobre la 2.0, únete aquí:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -302,6 +303,7 @@ const es: Dict = {
   runtime: {
     editionsAvailable: '{n} ediciones disponibles',
     sizeUnknown: 'Tamaño desconocido',
+    oldBuild: 'Versión antigua',
     notPublished: 'aún no publicado',
     downloadIso: 'Descargar ISO',
     downloadDisabled: 'Descarga deshabilitada (pruebas de pipeline)',
@@ -442,7 +444,7 @@ const es: Dict = {
 const fr: Dict = {
   meta: {
     downloadsTitle: 'Téléchargements — Pulsar OS',
-    downloadsDescription: 'Téléchargez les premières versions de Pulsar OS et vérifiez-les dans votre navigateur.',
+    downloadsDescription: 'Téléchargez d’anciennes versions (antérieures à la 2.0) de Pulsar OS et vérifiez-les dans votre navigateur.',
     recoveryTitle: 'Récupération — Pulsar OS',
     recoveryDescription: 'Images de récupération de Pulsar OS. Téléchargez-les et vérifiez-les dans votre navigateur.',
     flashTitle: 'Comment flasher — Pulsar OS',
@@ -459,9 +461,9 @@ const fr: Dict = {
   },
   footer: 'Pulsar OS · Téléchargements et récupération',
   index: {
-    eyebrow: 'Premières versions publiques',
+    eyebrow: 'Versions anciennes · pré-2.0',
     title: 'Téléchargements de Pulsar OS.',
-    lead: "Choisissez une édition et l'image adaptée à votre ordinateur. Vérifiez ensuite le fichier et lisez le guide de flashage avant de l'écrire sur une clé USB."
+    lead: "Ce sont d’anciennes versions de Pulsar OS, antérieures à la 2.0, qui n’est pas encore publiée. Choisissez une édition et l'image adaptée à votre ordinateur. Vérifiez ensuite le fichier et lisez le guide de flashage avant de l'écrire sur une clé USB."
   },
   recovery: {
     eyebrow: 'Récupération par Internet',
@@ -473,7 +475,7 @@ const fr: Dict = {
     body: 'Ces versions preview de Pulsar OS 2.0 NE DOIVENT PAS être téléchargées. Nous testons actuellement notre pipeline de compilation dans GitHub Actions avec de nouveaux changements — elles ne sont pas prêtes à être utilisées.',
     bodyRecovery: 'Ces images de récupération preview de Pulsar OS 2.0 NE DOIVENT PAS être téléchargées. Nous testons actuellement notre pipeline de compilation dans GitHub Actions.',
     archive:
-      'Pour télécharger les anciennes ISO, rendez-vous sur <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, bien que leur utilisation soit déconseillée.',
+      'Toutes les versions listées ici sont anciennes, antérieures à la 2.0, et se téléchargent depuis <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>. L’utilisation d’anciennes ISO n’est pas recommandée.',
     follow: 'Vous voulez suivre l’avancée de la 2.0 ? Rejoignez-nous ici :',
     followRecovery: 'Pour les nouvelles de la 2.0, rejoignez-nous ici :',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -507,6 +509,7 @@ const fr: Dict = {
   runtime: {
     editionsAvailable: '{n} éditions disponibles',
     sizeUnknown: 'Taille inconnue',
+    oldBuild: 'Version ancienne',
     notPublished: 'pas encore publiée',
     downloadIso: "Télécharger l'ISO",
     downloadDisabled: 'Téléchargement désactivé (tests du pipeline)',
@@ -647,7 +650,7 @@ const fr: Dict = {
 const it: Dict = {
   meta: {
     downloadsTitle: 'Download — Pulsar OS',
-    downloadsDescription: 'Scarica le prime build di Pulsar OS e verificale nel browser.',
+    downloadsDescription: 'Scarica vecchie build (precedenti alla 2.0) di Pulsar OS e verificale nel browser.',
     recoveryTitle: 'Ripristino — Pulsar OS',
     recoveryDescription: 'Immagini di ripristino per Pulsar OS. Scaricale e verificale nel browser.',
     flashTitle: 'Come scrivere la USB — Pulsar OS',
@@ -664,9 +667,9 @@ const it: Dict = {
   },
   footer: 'Pulsar OS · Download e ripristino',
   index: {
-    eyebrow: 'Prime build pubbliche',
+    eyebrow: 'Versioni vecchie · pre-2.0',
     title: 'Download di Pulsar OS.',
-    lead: "Scegli un'edizione e l'immagine adatta al tuo computer. Poi verifica il file e leggi la guida alla scrittura prima di metterlo su una chiavetta USB."
+    lead: "Sono versioni vecchie di Pulsar OS, precedenti alla 2.0, che non è ancora pubblicata. Scegli un'edizione e l'immagine adatta al tuo computer. Poi verifica il file e leggi la guida alla scrittura prima di metterlo su una chiavetta USB."
   },
   recovery: {
     eyebrow: 'Ripristino via internet',
@@ -678,7 +681,7 @@ const it: Dict = {
     body: 'Queste build preview di Pulsar OS 2.0 NON devono essere scaricate. Stiamo testando la nostra pipeline di compilazione su GitHub Actions con nuove modifiche e test interni — non sono pronte per l’uso.',
     bodyRecovery: 'Queste immagini di ripristino preview di Pulsar OS 2.0 NON devono essere scaricate. Stiamo testando la pipeline di compilazione su GitHub Actions.',
     archive:
-      'Per scaricare le vecchie ISO puoi accedere a <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, anche se l’uso delle vecchie ISO è sconsigliato.',
+      'Tutte le build elencate qui sono versioni vecchie, precedenti alla 2.0, e si scaricano da <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>. L’uso delle vecchie ISO non è consigliato.',
     follow: 'Vuoi seguire lo sviluppo della 2.0? Unisciti qui:',
     followRecovery: 'Per le novità sulla 2.0, unisciti qui:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -712,6 +715,7 @@ const it: Dict = {
   runtime: {
     editionsAvailable: '{n} edizioni disponibili',
     sizeUnknown: 'Dimensione sconosciuta',
+    oldBuild: 'Versione vecchia',
     notPublished: 'non ancora pubblicato',
     downloadIso: 'Scarica ISO',
     downloadDisabled: 'Download disabilitato (test pipeline)',
@@ -852,7 +856,7 @@ const it: Dict = {
 const de: Dict = {
   meta: {
     downloadsTitle: 'Downloads — Pulsar OS',
-    downloadsDescription: 'Frühe Pulsar-OS-Builds herunterladen und im Browser prüfen.',
+    downloadsDescription: 'Alte Pulsar-OS-Builds (vor 2.0) herunterladen und im Browser prüfen.',
     recoveryTitle: 'Wiederherstellung — Pulsar OS',
     recoveryDescription: 'Wiederherstellungsabbilder für Pulsar OS. Herunterladen und im Browser prüfen.',
     flashTitle: 'USB schreiben — Pulsar OS',
@@ -869,9 +873,9 @@ const de: Dict = {
   },
   footer: 'Pulsar OS · Downloads und Wiederherstellung',
   index: {
-    eyebrow: 'Erste öffentliche Builds',
+    eyebrow: 'Alte Versionen · vor 2.0',
     title: 'Pulsar-OS-Downloads.',
-    lead: 'Wähle eine Edition und das Abbild, das zu deinem Rechner passt. Prüfe danach die Datei und lies die Anleitung, bevor du sie auf einen USB-Stick schreibst.'
+    lead: 'Das sind alte Pulsar-OS-Versionen vor 2.0, die noch nicht veröffentlicht ist. Wähle eine Edition und das Abbild, das zu deinem Rechner passt. Prüfe danach die Datei und lies die Anleitung, bevor du sie auf einen USB-Stick schreibst.'
   },
   recovery: {
     eyebrow: 'Wiederherstellung über das Netz',
@@ -883,7 +887,7 @@ const de: Dict = {
     body: 'Diese Pulsar OS 2.0 Preview-Builds dürfen NICHT heruntergeladen werden. Wir testen derzeit unsere Build-Pipeline in GitHub Actions mit neuen Änderungen und internen Tests — diese Abbilder sind nicht einsatzbereit.',
     bodyRecovery: 'Diese Pulsar OS 2.0 Preview-Wiederherstellungsabbilder dürfen NICHT heruntergeladen werden. Wir testen derzeit unsere Build-Pipeline in GitHub Actions.',
     archive:
-      'Ältere ISOs findest du unter <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a>, wobei von der Nutzung alter ISOs abgeraten wird.',
+      'Alle hier aufgeführten Builds sind alte Versionen vor 2.0 und werden von <a href="https://archive.org/download/pulsaros-os-isos" target="_blank" rel="noopener">archive.org/download/pulsaros-os-isos</a> heruntergeladen. Von der Nutzung alter ISOs wird abgeraten.',
     follow: 'Du möchtest den Fortschritt von 2.0 verfolgen? Komm hier dazu:',
     followRecovery: 'Für Neuigkeiten zu 2.0 komm hier dazu:',
     discord: 'Discord &rarr; link.inled.es/discord',
@@ -917,6 +921,7 @@ const de: Dict = {
   runtime: {
     editionsAvailable: '{n} Editionen verfügbar',
     sizeUnknown: 'Größe unbekannt',
+    oldBuild: 'Alte Version',
     notPublished: 'noch nicht veröffentlicht',
     downloadIso: 'ISO herunterladen',
     downloadDisabled: 'Download deaktiviert (Pipeline-Tests)',

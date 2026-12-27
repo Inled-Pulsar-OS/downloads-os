@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulsar OS Setup Assistant</title>
+<link rel="icon" href="https://hosted.inled.es/cdn/pulsar-logo-simple-sf.png">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<main class="card">
+  <!-- Step 1: choose a release -->
+  <section class="sheet" id="step-choose" aria-labelledby="title-choose">
+    <div class="content">
+    <svg class="hero" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"/>
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.2"/>
+      <path d="M3 9h18M3 15h18" stroke-linecap="round"/>
+    </svg>
+    <h1 id="title-choose">Instala Pulsar OS</h1>
+    <p class="lede">Elige la imagen que quieres grabar en tu USB. Te llevaremos a SourceForge para descargarla y después verificaremos su integridad.</p>
+
+    <div class="list" role="listbox" aria-label="Versiones de Pulsar OS" id="chooser">
+      <p class="hint">Cargando versiones…</p>
+    </div>
+    </div>
+
+    <div class="nav">
+      <a class="link" href="../flash/" target="_blank" rel="noopener">Cómo grabar el USB</a>
+      <span class="spacer"></span>
+      <button class="pill primary" id="continue" disabled aria-label="Continuar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Step 2: warning (no timeout, user confirms) -->
+  <section class="sheet" id="step-warn" aria-labelledby="title-warn" hidden>
+    <div class="content">
+    <svg class="warn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3.5 22 20.5H2L12 3.5Z" stroke-linejoin="round"/><path d="M12 9.5v5" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <h1 id="title-warn">Antes de continuar</h1>
+    <p class="lede">Revisa esto antes de descargar la imagen.</p>
+    <ul class="notes">
+      <li><strong>Las descargas actuales son compilaciones antiguas</strong>, no Pulsar OS 2.0. Úsalas solo si necesitas una imagen previa.</li>
+      <li>Al continuar se abrirá una pestaña de SourceForge con la descarga y otra con el verificador SHA-256. Permite las ventanas emergentes de este sitio.</li>
+      <li>Lee la guía de grabación antes de escribir la imagen en tu USB.</li>
+    </ul>
+    <p class="file-line" id="warn-file"></p>
+    </div>
+
+    <div class="nav">
+      <button class="pill secondary" id="back" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="spacer"></span>
+      <a class="link" href="../flash/" target="_blank" rel="noopener">Cómo grabar el USB</a>
+      <button class="pill primary" id="confirm" aria-label="Confirmar y continuar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+</main>
+
+<p class="legal">Licensed under MIT-INLED — <a href="https://license.inled.es" target="_blank" rel="noopener">license.inled.es</a></p>
+
+<script src="setup.js"></script>
+</body>
+</html>
