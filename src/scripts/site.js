@@ -205,7 +205,7 @@
         '<div class="chips">' +
           '<span class="chip ' + (entry.base === 'arch' ? 'chip-arch' : 'chip-debian') + '">' + baseLabel(entry.base) + '</span>' +
           '<span class="chip chip-ver">' + bootLabel(entry.boot) + '</span>' +
-          '<span class="chip chip-old">' + T('runtime.oldBuild') + '</span>' +
+          (versionNumber(version)[0] < 2 ? '<span class="chip chip-old">' + T('runtime.oldBuild') + '</span>' : '') +
         '</div>' +
         '<h3>' + name + ' · ' + version + '</h3>' +
         '<div class="meta">' + baseLabel(entry.base) + ' &middot; ' + bootLabel(entry.boot) + ' ' + T('runtime.boot') + ' &middot; ' + formatSize(info.size_bytes) + '</div>' +
