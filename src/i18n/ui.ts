@@ -56,6 +56,16 @@ const en = {
     title: 'Recover your system.',
     lead: 'Recovery images you can boot over the network to restore Pulsar OS. Download one and verify it once it arrives.'
   },
+  readFirst: {
+    kicker: 'Read this before you install',
+    title: 'Writing Pulsar OS to your USB drive',
+    detected: 'We detected your system. Not right? Pick yours:',
+    win: ['<strong>Use Rufus in DD Image mode.</strong> When Rufus asks how to write the image, choose <em>DD Image mode</em>. <strong>Never ISO mode.</strong>', '<strong>Do not use Ventoy.</strong> It does not work with Pulsar OS.', '<strong>balenaEtcher can fail.</strong> If it does, flash it the normal way for your system (Rufus in DD Image mode).'],
+    linux: ['<strong>Write the image in DD (raw) mode</strong>, for example with GNOME Disks (“Restore Disk Image…”) or <code>dd</code>. <strong>Never ISO mode.</strong>', '<strong>Do not use Ventoy.</strong> It does not work with Pulsar OS.', '<strong>balenaEtcher can fail.</strong> If it does, flash it the normal way for your system (GNOME Disks or <code>dd</code>).'],
+    mac: ['<strong>Write the image in DD (raw) mode</strong>, for example with <code>dd</code> in Terminal. <strong>Never ISO mode.</strong>', '<strong>Do not use Ventoy.</strong> It does not work with Pulsar OS.', '<strong>balenaEtcher can fail.</strong> If it does, flash it the normal way for your system (<code>dd</code>).'],
+    help: '<strong>If you hit ANY error, tell us on Discord or Telegram</strong> and we will help you.',
+    guide: 'Full USB guide'
+  },
   notice: {
     title: 'Brand-new release: tell us if anything fails',
     body: 'Pulsar OS 2.0 Preview is a very recent release. If you find any error, please report it on Discord or Telegram and we will give you free technical support.',
@@ -119,7 +129,7 @@ const en = {
     title: 'Please read before you download',
     body: 'Pulsar OS 2.0 Preview is a very recent release, so you may run into errors: report them on Discord or Telegram and we will help you for free. Older pre-2.0 builds do not represent Pulsar OS today.',
     li1: '<strong>Read the USB guide first.</strong> Follow <a href="{flash}" target="_blank" rel="noopener">the flashing instructions</a> before writing the image.',
-    li2: '<strong>Write the image in DD / raw mode.</strong> In Rufus choose <em>DD image mode</em>, not ISO mode.',
+    li2: '<strong>Write the image in DD / raw mode.</strong> In Rufus choose <em>DD image mode</em>, not ISO mode. Do <strong>not</strong> use Ventoy.',
     li3: '<strong>balenaEtcher may fail</strong> with these images. If it does, use Rufus or <code>dd</code> instead.',
     li4: '<strong>Verify the download.</strong> Use the SHA-256 checker at the bottom of this page. It runs entirely in your browser.',
     cancel: 'Cancel',
@@ -263,6 +273,16 @@ const es: Dict = {
     title: 'Recupera tu sistema.',
     lead: 'Imágenes de recuperación que puedes arrancar por red para restaurar Pulsar OS. Descarga una y verifícala cuando llegue.'
   },
+  readFirst: {
+    kicker: 'Léelo antes de instalar',
+    title: 'Cómo grabar Pulsar OS en tu USB',
+    detected: 'Hemos detectado tu sistema. ¿No es el tuyo? Elige el correcto:',
+    win: ['<strong>Usa Rufus en modo imagen DD.</strong> Cuando Rufus te pregunte cómo escribir la imagen, elige <em>modo imagen DD</em>. <strong>Nunca modo ISO.</strong>', '<strong>No uses Ventoy.</strong> No funciona con Pulsar OS.', '<strong>balenaEtcher puede fallar.</strong> Si te pasa, haz un flasheo normal del sistema (Rufus en modo imagen DD).'],
+    linux: ['<strong>Escribe la imagen en modo DD (raw)</strong>, por ejemplo con Discos de GNOME («Restaurar imagen de disco…») o <code>dd</code>. <strong>Nunca modo ISO.</strong>', '<strong>No uses Ventoy.</strong> No funciona con Pulsar OS.', '<strong>balenaEtcher puede fallar.</strong> Si te pasa, haz un flasheo normal del sistema (Discos de GNOME o <code>dd</code>).'],
+    mac: ['<strong>Escribe la imagen en modo DD (raw)</strong>, por ejemplo con <code>dd</code> en Terminal. <strong>Nunca modo ISO.</strong>', '<strong>No uses Ventoy.</strong> No funciona con Pulsar OS.', '<strong>balenaEtcher puede fallar.</strong> Si te pasa, haz un flasheo normal del sistema (<code>dd</code>).'],
+    help: '<strong>Ante CUALQUIER error, avísanos en Discord o Telegram</strong> y te ayudaremos.',
+    guide: 'Guía completa del USB'
+  },
   notice: {
     title: 'Versión recién publicada: cuéntanos si algo falla',
     body: 'Pulsar OS 2.0 Preview es una versión muy reciente. Si encuentras cualquier error, repórtalo en Discord o Telegram y te daremos soporte técnico gratuito.',
@@ -326,7 +346,7 @@ const es: Dict = {
     title: 'Lee esto antes de descargar',
     body: 'Pulsar OS 2.0 Preview es una versión muy reciente, así que puedes encontrar errores: repórtalos en Discord o Telegram y te ayudaremos gratis. Las compilaciones antiguas, anteriores a la 2.0, no representan a Pulsar OS hoy.',
     li1: '<strong>Lee antes la guía del USB.</strong> Sigue <a href="{flash}" target="_blank" rel="noopener">las instrucciones de grabación</a> antes de escribir la imagen.',
-    li2: '<strong>Escribe la imagen en modo DD / raw.</strong> En Rufus elige <em>modo imagen DD</em>, no modo ISO.',
+    li2: '<strong>Escribe la imagen en modo DD / raw.</strong> En Rufus elige <em>modo imagen DD</em>, no modo ISO. <strong>No</strong> uses Ventoy.',
     li3: '<strong>balenaEtcher puede fallar</strong> con estas imágenes. Si te pasa, usa Rufus o <code>dd</code>.',
     li4: '<strong>Verifica la descarga.</strong> Usa el comprobador SHA-256 del final de esta página. Se ejecuta entero en tu navegador.',
     cancel: 'Cancelar',
@@ -468,6 +488,16 @@ const fr: Dict = {
     title: 'Récupérez votre système.',
     lead: 'Images de récupération amorçables par le réseau pour restaurer Pulsar OS. Téléchargez-en une et vérifiez-la une fois reçue.'
   },
+  readFirst: {
+    kicker: 'À lire avant d’installer',
+    title: 'Écrire Pulsar OS sur votre clé USB',
+    detected: 'Nous avons détecté votre système. Ce n’est pas le bon ? Choisissez le vôtre :',
+    win: ['<strong>Utilisez Rufus en mode image DD.</strong> Quand Rufus demande comment écrire l’image, choisissez <em>mode image DD</em>. <strong>Jamais le mode ISO.</strong>', '<strong>N’utilisez pas Ventoy.</strong> Il ne fonctionne pas avec Pulsar OS.', '<strong>balenaEtcher peut échouer.</strong> Dans ce cas, faites un flashage normal de votre système (Rufus en mode image DD).'],
+    linux: ['<strong>Écrivez l’image en mode DD (brut)</strong>, par exemple avec GNOME Disques (« Restaurer l’image disque… ») ou <code>dd</code>. <strong>Jamais le mode ISO.</strong>', '<strong>N’utilisez pas Ventoy.</strong> Il ne fonctionne pas avec Pulsar OS.', '<strong>balenaEtcher peut échouer.</strong> Dans ce cas, faites un flashage normal de votre système (GNOME Disques ou <code>dd</code>).'],
+    mac: ['<strong>Écrivez l’image en mode DD (brut)</strong>, par exemple avec <code>dd</code> dans le Terminal. <strong>Jamais le mode ISO.</strong>', '<strong>N’utilisez pas Ventoy.</strong> Il ne fonctionne pas avec Pulsar OS.', '<strong>balenaEtcher peut échouer.</strong> Dans ce cas, faites un flashage normal de votre système (<code>dd</code>).'],
+    help: '<strong>En cas de TOUTE erreur, prévenez-nous sur Discord ou Telegram</strong> et nous vous aiderons.',
+    guide: 'Guide USB complet'
+  },
   notice: {
     title: 'Version toute récente : dites-nous si quelque chose ne va pas',
     body: 'Pulsar OS 2.0 Preview est une version très récente. Si vous rencontrez une erreur, signalez-la sur Discord ou Telegram et nous vous offrirons une assistance technique gratuite.',
@@ -531,7 +561,7 @@ const fr: Dict = {
     title: 'À lire avant de télécharger',
     body: 'Pulsar OS 2.0 Preview est une version très récente, vous pouvez donc rencontrer des erreurs : signalez-les sur Discord ou Telegram et nous vous aiderons gratuitement. Les anciennes versions, antérieures à la 2.0, ne représentent pas Pulsar OS aujourd\'hui.',
     li1: '<strong>Lisez d’abord le guide USB.</strong> Suivez <a href="{flash}" target="_blank" rel="noopener">les instructions de flashage</a> avant d’écrire l’image.',
-    li2: '<strong>Écrivez l’image en mode DD / brut.</strong> Dans Rufus, choisissez <em>mode image DD</em>, pas le mode ISO.',
+    li2: '<strong>Écrivez l’image en mode DD / brut.</strong> Dans Rufus, choisissez <em>mode image DD</em>, pas le mode ISO. N’utilisez <strong>pas</strong> Ventoy.',
     li3: '<strong>balenaEtcher peut échouer</strong> avec ces images. Si cela arrive, utilisez Rufus ou <code>dd</code>.',
     li4: '<strong>Vérifiez le téléchargement.</strong> Utilisez le vérificateur SHA-256 en bas de cette page. Il s’exécute entièrement dans votre navigateur.',
     cancel: 'Annuler',
@@ -673,6 +703,16 @@ const it: Dict = {
     title: 'Ripristina il sistema.',
     lead: 'Immagini di ripristino avviabili dalla rete per riportare in piedi Pulsar OS. Scaricane una e verificala quando arriva.'
   },
+  readFirst: {
+    kicker: 'Leggi prima di installare',
+    title: 'Scrivere Pulsar OS sulla tua chiavetta USB',
+    detected: 'Abbiamo rilevato il tuo sistema. Non è quello giusto? Scegli il tuo:',
+    win: ['<strong>Usa Rufus in modalità immagine DD.</strong> Quando Rufus chiede come scrivere l’immagine, scegli <em>modalità immagine DD</em>. <strong>Mai la modalità ISO.</strong>', '<strong>Non usare Ventoy.</strong> Non funziona con Pulsar OS.', '<strong>balenaEtcher può fallire.</strong> Se succede, fai un flash normale del sistema (Rufus in modalità immagine DD).'],
+    linux: ['<strong>Scrivi l’immagine in modalità DD (raw)</strong>, ad esempio con Dischi di GNOME («Ripristina immagine disco…») o <code>dd</code>. <strong>Mai la modalità ISO.</strong>', '<strong>Non usare Ventoy.</strong> Non funziona con Pulsar OS.', '<strong>balenaEtcher può fallire.</strong> Se succede, fai un flash normale del sistema (Dischi di GNOME o <code>dd</code>).'],
+    mac: ['<strong>Scrivi l’immagine in modalità DD (raw)</strong>, ad esempio con <code>dd</code> nel Terminale. <strong>Mai la modalità ISO.</strong>', '<strong>Non usare Ventoy.</strong> Non funziona con Pulsar OS.', '<strong>balenaEtcher può fallire.</strong> Se succede, fai un flash normale del sistema (<code>dd</code>).'],
+    help: '<strong>In caso di QUALSIASI errore, avvisaci su Discord o Telegram</strong> e ti aiuteremo.',
+    guide: 'Guida USB completa'
+  },
   notice: {
     title: 'Versione appena uscita: dicci se qualcosa non va',
     body: 'Pulsar OS 2.0 Preview è una versione molto recente. Se trovi un errore, segnalalo su Discord o Telegram e ti daremo assistenza tecnica gratuita.',
@@ -736,7 +776,7 @@ const it: Dict = {
     title: 'Leggi prima di scaricare',
     body: 'Pulsar OS 2.0 Preview è una versione molto recente, quindi potresti incontrare errori: segnalali su Discord o Telegram e ti aiuteremo gratuitamente. Le versioni precedenti alla 2.0 non rappresentano Pulsar OS oggi.',
     li1: '<strong>Leggi prima la guida USB.</strong> Segui <a href="{flash}" target="_blank" rel="noopener">le istruzioni di scrittura</a> prima di scrivere l’immagine.',
-    li2: '<strong>Scrivi l’immagine in modalità DD / raw.</strong> In Rufus scegli <em>modalità immagine DD</em>, non la modalità ISO.',
+    li2: '<strong>Scrivi l’immagine in modalità DD / raw.</strong> In Rufus scegli <em>modalità immagine DD</em>, non la modalità ISO. <strong>Non</strong> usare Ventoy.',
     li3: '<strong>balenaEtcher potrebbe fallire</strong> con queste immagini. Se succede, usa Rufus o <code>dd</code>.',
     li4: '<strong>Verifica il download.</strong> Usa il verificatore SHA-256 in fondo a questa pagina. Funziona interamente nel browser.',
     cancel: 'Annulla',
@@ -878,6 +918,16 @@ const de: Dict = {
     title: 'Stell dein System wieder her.',
     lead: 'Wiederherstellungsabbilder, die du über das Netzwerk starten kannst, um Pulsar OS zurückzuholen. Lade eines herunter und prüfe es danach.'
   },
+  readFirst: {
+    kicker: 'Vor der Installation lesen',
+    title: 'Pulsar OS auf den USB-Stick schreiben',
+    detected: 'Wir haben dein System erkannt. Falsch? Wähle deins:',
+    win: ['<strong>Nutze Rufus im DD-Abbildmodus.</strong> Wenn Rufus fragt, wie das Abbild geschrieben werden soll, wähle <em>DD-Abbildmodus</em>. <strong>Niemals den ISO-Modus.</strong>', '<strong>Nutze kein Ventoy.</strong> Es funktioniert nicht mit Pulsar OS.', '<strong>balenaEtcher kann fehlschlagen.</strong> Dann flashe ganz normal für dein System (Rufus im DD-Abbildmodus).'],
+    linux: ['<strong>Schreibe das Abbild im DD-Modus (Raw)</strong>, z. B. mit GNOME-Laufwerke („Laufwerksabbild wiederherstellen…“) oder <code>dd</code>. <strong>Niemals den ISO-Modus.</strong>', '<strong>Nutze kein Ventoy.</strong> Es funktioniert nicht mit Pulsar OS.', '<strong>balenaEtcher kann fehlschlagen.</strong> Dann flashe ganz normal für dein System (GNOME-Laufwerke oder <code>dd</code>).'],
+    mac: ['<strong>Schreibe das Abbild im DD-Modus (Raw)</strong>, z. B. mit <code>dd</code> im Terminal. <strong>Niemals den ISO-Modus.</strong>', '<strong>Nutze kein Ventoy.</strong> Es funktioniert nicht mit Pulsar OS.', '<strong>balenaEtcher kann fehlschlagen.</strong> Dann flashe ganz normal für dein System (<code>dd</code>).'],
+    help: '<strong>Bei JEDEM Fehler melde dich auf Discord oder Telegram</strong> und wir helfen dir.',
+    guide: 'Vollständige USB-Anleitung'
+  },
   notice: {
     title: 'Ganz neue Version: Sag uns, wenn etwas nicht funktioniert',
     body: 'Pulsar OS 2.0 Preview ist eine sehr neue Version. Wenn du einen Fehler findest, melde ihn auf Discord oder Telegram – wir helfen dir kostenlos weiter.',
@@ -941,7 +991,7 @@ const de: Dict = {
     title: 'Bitte vor dem Download lesen',
     body: 'Pulsar OS 2.0 Preview ist eine sehr neue Version, daher können Fehler auftreten: Melde sie auf Discord oder Telegram, wir helfen dir kostenlos. Ältere Versionen vor 2.0 repräsentieren Pulsar OS von heute nicht.',
     li1: '<strong>Lies zuerst die USB-Anleitung.</strong> Folge <a href="{flash}" target="_blank" rel="noopener">den Schreibanweisungen</a>, bevor du das Abbild schreibst.',
-    li2: '<strong>Schreibe das Abbild im DD-/Raw-Modus.</strong> Wähle in Rufus den <em>DD-Abbildmodus</em>, nicht den ISO-Modus.',
+    li2: '<strong>Schreibe das Abbild im DD-/Raw-Modus.</strong> Wähle in Rufus den <em>DD-Abbildmodus</em>, nicht den ISO-Modus. Nutze <strong>kein</strong> Ventoy.',
     li3: '<strong>balenaEtcher kann fehlschlagen</strong> bei diesen Abbildern. Nutze dann Rufus oder <code>dd</code>.',
     li4: '<strong>Prüfe den Download.</strong> Nutze den SHA-256-Prüfer unten auf dieser Seite. Er läuft vollständig in deinem Browser.',
     cancel: 'Abbrechen',

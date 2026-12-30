@@ -23,6 +23,26 @@ const description = isRecovery ? d.meta.recoveryDescription : d.meta.downloadsDe
     <p>{isRecovery ? d.recovery.lead : d.index.lead}</p>
   </div>
 
+  <section class="read-first" id="read-first" aria-labelledby="read-first-title">
+    <div class="rf-kicker">{d.readFirst.kicker}</div>
+    <h2 id="read-first-title">{d.readFirst.title}</h2>
+    <p class="rf-detected" id="rf-detected">{d.readFirst.detected}</p>
+    <div class="rf-tabs" role="tablist">
+      <button type="button" role="tab" data-os-tab="windows">Windows</button>
+      <button type="button" role="tab" data-os-tab="linux">Linux</button>
+      <button type="button" role="tab" data-os-tab="macos">macOS</button>
+    </div>
+    <ol class="rf-steps" data-os="windows">{d.readFirst.win.map((t) => <li set:html={t} />)}</ol>
+    <ol class="rf-steps" data-os="linux">{d.readFirst.linux.map((t) => <li set:html={t} />)}</ol>
+    <ol class="rf-steps" data-os="macos">{d.readFirst.mac.map((t) => <li set:html={t} />)}</ol>
+    <p class="rf-help">
+      <span set:html={d.readFirst.help} />
+      <a href="https://link.inled.es/discord" target="_blank" rel="noopener">Discord</a>
+      <a href="https://link.inled.es/telegram" target="_blank" rel="noopener">Telegram</a>
+    </p>
+    <p class="rf-guide"><a href={localePath(lang, '/flash')}>{d.readFirst.guide} →</a></p>
+  </section>
+
   <aside class="legacy-notice" role="note">
     <h2>{d.notice.title}</h2>
     <p>{isRecovery ? d.notice.bodyRecovery : d.notice.body}</p>
@@ -97,3 +117,36 @@ const description = isRecovery ? d.meta.recoveryDescription : d.meta.downloadsDe
     import '../scripts/site.js';
   </script>
 </Base>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('read-first');
+    if (!root) return;
+    function detect() {
+      var uad = navigator.userAgentData;
+      var p = ((uad && uad.platform) || navigator.platform || '').toLowerCase();
+      var ua = (navigator.userAgent || '').toLowerCase();
+      if (/android|iphone|ipad|ipod/.test(ua)) return null; // phones cannot flash a USB: show everything
+      if (/win/.test(p) || /windows/.test(ua)) return 'windows';
+      if (/mac/.test(p) || /macintosh|mac os/.test(ua)) return 'macos';
+      if (/linux|x11|cros/.test(p + ua)) return 'linux';
+      return null;
+    }
+    function show(os) {
+      root.querySelectorAll('[data-os]').forEach(function (el) { el.hidden = el.getAttribute('data-os') !== os; });
+      root.querySelectorAll('[data-os-tab]').forEach(function (b) {
+        var on = b.getAttribute('data-os-tab') === os;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    var os = detect();
+    root.setAttribute('data-js', '');
+    if (os) show(os);
+    else root.querySelectorAll('[data-os]').forEach(function (el) { el.hidden = false; });
+    root.querySelectorAll('[data-os-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-os-tab')); });
+    });
+    if (!os) { var n = document.getElementById('rf-detected'); if (n) n.hidden = true; }
+  })();
+</script>
